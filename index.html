@@ -161,7 +161,7 @@ async function profile(){if(!user)return;const{data}=await sb.from('profiles').s
 async function session(){const{data}=await sb.auth.getSession();user=data.session?.user??null;update();if(user)await profile();}
 async function streamRender(raw,container){
   container.replaceChildren();
-  const lines=String(raw).split('\\n');
+  const lines=String(raw).split('\n');
   const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   for(const sourceLine of lines){
     const line=sourceLine.trim();
@@ -173,10 +173,10 @@ async function streamRender(raw,container){
     const el=document.createElement(tag);
     el.classList.add('stream-line');
     container.append(el);
-    for(const part of text.split(/(\\s+)/)){
+    for(const part of text.split(/(\s+)/)){
       if(!part)continue;
       el.append(document.createTextNode(part));
-      if(!/^\\s+$/.test(part))await pause(17);
+      if(!/^\s+$/.test(part))await pause(17);
     }
   }
 }
