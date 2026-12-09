@@ -6,23 +6,46 @@ Gemo recommande des idées d'applications adaptées au niveau, au budget et au t
 - Frontend : HTML, CSS et JavaScript
 - Authentification et base de données : Supabase
 - IA : Gemini appelé depuis une Supabase Edge Function
-- Hébergement : GitHub Pages
+- Hébergement : GitHub Pages via GitHub Actions
 
-## Déploiement
-Le workflow GitHub Actions publie le contenu du dépôt à chaque push sur `main`.
+## URL publique visée
+https://gemo.com/
 
-Dans GitHub, ouvre **Settings → Pages** et sélectionne **GitHub Actions** comme source de déploiement.
+## Domaine personnalisé GitHub Pages
+Le dépôt publie le site avec le workflow GitHub Actions situé dans .github/workflows/pages.yml.
 
-URL prévue : https://julesnkinzo7-art.github.io/Gemo-/
+1. Dans GitHub, ouvre **Settings → Pages**.
+2. Dans **Custom domain**, saisis `gemo.com` puis enregistre.
+3. Chez le fournisseur où le domaine `gemo.com` est enregistré, configure les DNS :
+   - Type `A`, nom/hôte `@`, valeur `185.199.108.153`
+   - Type `A`, nom/hôte `@`, valeur `185.199.109.153`
+   - Type `A`, nom/hôte `@`, valeur `185.199.110.153`
+   - Type `A`, nom/hôte `@`, valeur `185.199.111.153`
+   - Type `CNAME`, nom/hôte `www`, valeur `julesnkinzo7-art.github.io`
+4. Attends la propagation DNS, puis retourne dans **Settings → Pages** et active **Enforce HTTPS** dès que l'option apparaît.
+
+Les changements DNS peuvent prendre jusqu'à 24 heures. Ce dépôt utilise un workflow GitHub Actions personnalisé : GitHub indique qu'un fichier CNAME n'est pas requis pour ce mode de publication.
 
 ## Configuration Supabase
 Projet : `ejbkvpvcfktffcrzhhjh`
 
 La fonction Edge `recommend-app` doit disposer du secret `GEMINI_API_KEY` dans Supabase → Edge Functions → Secrets.
 
-Dans Supabase → Authentication → URL Configuration, configure :
-- Site URL : https://julesnkinzo7-art.github.io/Gemo-/
-- Redirect URL : https://julesnkinzo7-art.github.io/Gemo-/
+Dans Supabase → Authentication → URL Configuration :
+- Site URL : `https://gemo.com/`
+- Redirect URLs :
+  - `https://gemo.com/**`
+  - `https://www.gemo.com/**` (si le sous-domaine www est utilisé)
+  - `https://julesnkinzo7-art.github.io/Gemo-/**` (à conserver pendant la transition)
+
+Le code utilise maintenant l'origine et le chemin du site ouvert pour les retours après inscription par e-mail et connexion Google. Cela permet de tester l'ancien domaine GitHub Pages et le nouveau domaine sans recoder une URL différente.
+
+## Connexion Google
+Dans Google Cloud Console → Google Auth Platform → Clients, pour le client OAuth Web :
+- Authorized JavaScript origins : `https://gemo.com` (et `https://www.gemo.com` si utilisé).
+- Authorized redirect URI : conserver l'URL callback affichée dans Supabase → Authentication → Sign In / Providers → Google. Pour ce projet, elle devrait être `https://ejbkvpvcfktffcrzhhjh.supabase.co/auth/v1/callback`.
+
+Important : le callback OAuth Google reste celui de Supabase. Il ne devient pas `https://gemo.com/auth/v1/callback`.
 
 ## Sécurité
 La clé publishable Supabase présente dans le frontend est conçue pour être publique ; la sécurité des données dépend des règles RLS. Ne jamais publier la clé Gemini ou la clé Supabase `service_role`.
