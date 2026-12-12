@@ -190,8 +190,7 @@ Deno.serve(async (req) => {
       const { error: updateError } = await admin
         .from("routine_reminders")
         .update({ last_sent_on: local.date, updated_at: now.toISOString() })
-        .eq("id", reminder.id)
-        .neq("last_sent_on", local.date);
+        .eq("id", reminder.id);
       if (updateError) {
         console.error("Email sent but reminder state update failed:", updateError.message);
         failed++;
