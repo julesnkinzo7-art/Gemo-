@@ -49,3 +49,20 @@ Important : le callback OAuth Google reste celui de Supabase. Il ne devient pas 
 
 ## Sécurité
 La clé publishable Supabase présente dans le frontend est conçue pour être publique ; la sécurité des données dépend des règles RLS. Ne jamais publier la clé Gemini ou la clé Supabase `service_role`.
+
+
+## Gemo Intelligence (v1)
+
+The source for the deployed recommendation Edge Function is tracked at
+`supabase/functions/recommend-app/index.ts`.
+
+The function:
+- Verifies the Supabase user session before processing a request.
+- Keeps the Gemini API key and service-role key on the server.
+- Uses Gemini 3.8 Flash first, then compatible Flash fallbacks.
+- Produces three distinct app concepts, a profile-fit recommendation, a seven-day starter plan, and validation questions.
+- Explicitly avoids fabricated market statistics, competitor research, and revenue promises.
+- Debits credits only after a usable recommendation is generated.
+- Returns a clear error without debiting credits when Gemini is unavailable or the configured key/quota is rejected.
+
+The Gemini model ID is configured in the Edge Function source. Check the current Google AI model documentation before changing it.
