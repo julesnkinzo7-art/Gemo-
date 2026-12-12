@@ -323,10 +323,16 @@ async function loadRoutineReminderSettings(){
  if(!note||!enable||!disable||!time)return;
  if(!user){enable.textContent='Activer les rappels';disable.classList.add('hidden');note.textContent='Connecte-toi pour recevoir ta routine par e-mail.';return;}
  const {data,error}=await sb.from('routine_reminders').select('enabled,send_time').eq('user_id',user.id).maybeSingle();
- if(error){note.textContent='Les rappels e-mail seront disponibles après la configuration de Gemo.';return;}
+ if(error){note.textContent='Impossible de charger les préférences e-mail.';return;}
  if(data?.send_time)time.value=String(data.send_time).slice(0,5);
+ const {data:sessionData}=await sb.auth.getSession();
+ let mailConfigured=false;
+ if(sessionData.session?.access_token){
+  const status=await sb.functions.invoke('send-routine-reminders',{body:{action:'status'},headers:{Authorization:'Bearer '+sessionData.session.access_token}});
+  mailConfigured=!status.error&&status.data?.mailConfigured===true;
+ }
  const active=Boolean(data?.enabled);enable.textContent=active?'Mettre à jour l’horaire':'Activer les rappels';disable.classList.toggle('hidden',!active);
- note.textContent=active?'Rappel quotidien activé pour '+(user.email||'ton compte')+'.':'Un e-mail par jour avec la tâche et l’outil à utiliser.';
+ note.textContent=!mailConfigured?'Préférences enregistrées, mais les e-mails attendent la configuration Resend dans Supabase.':active?'Rappel quotidien activé pour '+(user.email||'ton compte')+'.':'Un e-mail par jour avec la mission et l’outil conseillé.';
 }
 async function saveRoutineReminder(){
  const note=$('routineNote'),button=$('routineEnable');if(!note||!button)return;
