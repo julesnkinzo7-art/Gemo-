@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8f5"><meta name="description" content="Gemo t'aide à trouver l'application idéale à créer selon ton niveau, ton budget et ton temps."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Ccircle cx=%2218%22 cy=%2222%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23d97750%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M18 1.5V22%22 stroke=%22%23d97750%22 stroke-width=%222.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><title>Gemo — Donne vie à tes idées</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><style>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8f5"><meta name="description" content="Gemo t'aide à trouver l'application idéale à créer selon ton niveau, ton budget et ton temps."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Ccircle cx=%2218%22 cy=%2222%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23d97750%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M18 1.5V22%22 stroke=%22%23d97750%22 stroke-width=%222.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><title>Gemo — Donne vie à tes idées</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><style>
 :root{color-scheme:light;--bg:#f7f6f3;--surface:#fff;--surface-soft:#fbfaf8;--text:#262521;--muted:#77736c;--line:#e9e6e0;--accent:#cb7957;--accent-dark:#a95d40;--accent-soft:#f8eee8;--shadow:0 12px 36px rgba(40,34,27,.055)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#171614;--surface:#211f1c;--surface-soft:#272420;--text:#f4f0eb;--muted:#b2aaa0;--line:#39342e;--accent:#e18a64;--accent-dark:#c96d48;--accent-soft:#382a23;--shadow:0 14px 38px rgba(0,0,0,.2)}
 *{box-sizing:border-box}
@@ -54,7 +54,41 @@ textarea.input{min-height:104px;resize:vertical;line-height:1.6}
 .spinner{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 15px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .output h3{color:var(--text);font-size:19px;margin:20px 0 7px}
-#output{font-size:17px;line-height:1.95;color:var(--text)}#output p{font-size:17px;line-height:1.95;margin:12px 0}#output h3{font-size:22px;line-height:1.35;margin:23px 0 9px}#output .stream-line{animation:streamIn .24s ease-out}@media(max-width:760px){#output,#output p{font-size:16px;line-height:1.9}#output h3{font-size:20px}}
+#output{font-family:'DM Sans',Inter,system-ui,sans-serif;font-size:18px;line-height:1.78;letter-spacing:-.012em;color:var(--text)}
+#output p{font-family:'DM Sans',Inter,system-ui,sans-serif;font-size:17px;line-height:1.78;margin:10px 0}
+#output h3{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;line-height:1.3;margin:22px 0 9px}
+#output .stream-line{animation:streamIn .24s ease-out}
+.structured-card{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface-soft);box-shadow:var(--shadow)}
+.structured-title{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:var(--text);font:600 17px 'Space Grotesk',Inter,sans-serif;letter-spacing:-.03em}
+.structured-subtitle{margin:-7px 0 14px;color:var(--muted);font-size:11px;line-height:1.6}
+.schema-track{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:2px 2px 9px;scroll-snap-type:x proximity}
+.schema-node{position:relative;flex:1 0 124px;max-width:190px;min-height:105px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:13px;background:var(--surface);scroll-snap-align:start}
+.schema-node small{display:block;margin-bottom:8px;color:var(--accent-dark);font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.schema-node b{display:block;margin-bottom:5px;color:var(--text);font-size:12px}
+.schema-node span{display:block;color:var(--muted);font-size:11px;line-height:1.55}
+.schema-arrow{align-self:center;flex:none;color:var(--accent);font-size:20px;font-weight:700}
+.routine-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.routine-table{width:100%;min-width:590px;border-collapse:collapse;text-align:left}
+.routine-table th{padding:11px 12px;background:var(--accent-soft);color:var(--accent-dark);font-size:10px;font-weight:800;letter-spacing:.04em}
+.routine-table td{padding:12px;border-top:1px solid var(--line);color:var(--text);font-size:11px;line-height:1.55;vertical-align:top}
+.routine-table td:first-child{white-space:nowrap;font-weight:800;color:var(--accent-dark)}
+.routine-table td:last-child{white-space:nowrap;color:var(--muted)}
+.routine-tool{display:inline-block;padding:4px 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface-soft);font-size:10px;font-weight:700}
+.reminder-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-top:15px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.reminder-copy b{display:block;color:var(--text);font-size:12px}
+.reminder-copy p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
+.reminder-controls{display:flex;align-items:end;gap:7px;flex-wrap:wrap}
+.reminder-controls label{display:grid;gap:5px;color:var(--muted);font-size:9px;font-weight:700}
+.reminder-controls input{width:105px;min-height:38px;padding:7px;border:1px solid var(--line);border-radius:9px;background:var(--surface-soft);color:var(--text);font:600 12px Inter,sans-serif}
+.reminder-actions{display:flex;gap:7px}
+.reminder-actions .btn{min-height:38px;margin:0;padding:8px 11px;font-size:10px;white-space:nowrap}
+.reminder-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:760px){
+ #output{font-size:17px;line-height:1.75}#output p{font-size:16px;line-height:1.72}#output h3{font-size:20px}
+ .structured-card{padding:14px}.schema-node{flex-basis:132px}
+ .reminder-panel{grid-template-columns:1fr}.reminder-controls{align-items:end;justify-content:flex-start}
+ .reminder-controls input{width:110px}.routine-table{min-width:560px}
+}
 .output p{margin:8px 0}.stream-line{animation:streamIn .18s ease-out}@keyframes streamIn{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:70px}
 .feature{border:1px solid var(--line);background:var(--surface);border-radius:17px;padding:21px;color:var(--accent);font-size:19px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
@@ -194,7 +228,7 @@ textarea.input{min-height:104px;resize:vertical;line-height:1.6}
 </style></head><body><div class="wrap"><header class="nav"><div class="brand"><span class="mark" aria-label="Logo Gemo"><svg viewBox="0 0 36 36" role="img" aria-hidden="true"><circle cx="18" cy="22" r="10.5" fill="none" stroke="#d97750" stroke-width="2.8"/><path d="M18 1.5V22" fill="none" stroke="#d97750" stroke-width="2.8" stroke-linecap="round"/></svg></span>gemo<span style="color:var(--accent)">.</span></div><div class="navright"><button class="credit" id="credits" type="button" aria-label="Voir les crédits et leur utilisation">10 crédits gratuits</button><button class="btn alt" id="auth">Se connecter →</button></div></header>
 <section class="hero"><span class="tag">✦ Votre assistant intelligent pour les applications</span><h1>Trouvez l’application<br>qui vous ressemble avec<br><span>Gemo.</span></h1><p class="lead">Une idée en tête ? Gemo vous aide à découvrir le projet idéal selon votre niveau, votre budget et le temps dont vous disposez. Des recommandations claires, pensées pour vous.</p><div class="hero-proof"><span><i></i> 10 crédits offerts</span><span>•</span><span>Un plan adapté à ton rythme</span></div><button class="btn" onclick="document.querySelector('#brief').scrollIntoView({behavior:'smooth'})">Découvrir mon application →</button></section>
 <section class="layout" id="brief"><div class="card"><div class="head"><h2>Ton projet</h2><span class="step">01 / BRIEF</span></div><div class="field"><label for="idea">Quelle application aimerais-tu créer ?</label><textarea id="idea" class="input" placeholder="Ex. : une application pour aider les élèves à réviser ensemble…"></textarea></div><div class="field"><label>Ton niveau</label><div class="choices" data-group="level"><button class="choice active" data-value="Débutant">Débutant</button><button class="choice" data-value="Intermédiaire">Intermédiaire</button><button class="choice" data-value="Avancé">Avancé</button></div></div><div class="field"><label>Ton budget</label><div class="choices" data-group="budget"><button class="choice active" data-value="0 $">0 $</button><button class="choice" data-value="Moins de 50 $">Moins de 50 $</button><button class="choice" data-value="50 à 200 $">50–200 $</button><button class="choice" data-value="Plus de 200 $">200 $+</button></div></div><div class="field"><label>Temps disponible par semaine</label><div class="choices" data-group="time"><button class="choice active" data-value="1 à 3 heures">1–3 h</button><button class="choice" data-value="4 à 8 heures">4–8 h</button><button class="choice" data-value="9 à 15 heures">9–15 h</button><button class="choice" data-value="Plus de 15 heures">15 h+</button></div></div><div class="field"><label for="goal">Ton objectif (facultatif)</label><input id="goal" class="input" placeholder="Apprendre, lancer un projet, aider…"></div><button class="btn wide" id="generate">Générer ma recommandation ✦</button><div class="note" id="notice">Crée un compte pour utiliser tes 10 crédits gratuits.</div></div>
-<div class="card"><div class="head"><h2>Ta recommandation</h2><span class="step">02 / RÉSULTAT</span></div><div class="result"><div class="empty" id="empty"><div class="spark">✧</div><b>Ton prochain projet commence ici.</b><p>Complète le brief et découvre une idée, ses fonctionnalités et un plan de réalisation adapté à ton profil.</p></div><div class="loader" id="loader"><div class="spinner"></div><b>Gemo réfléchit à ton projet…</b><p>On prépare une recommandation adaptée.</p></div><div id="output" class="hidden"></div></div></div></section>
+<div class="card"><div class="head"><h2>Ta recommandation</h2><span class="step">02 / RÉSULTAT</span></div><div class="result"><div class="empty" id="empty"><div class="spark">✧</div><b>Ton prochain projet commence ici.</b><p>Complète le brief et découvre une idée, ses fonctionnalités et un plan de réalisation adapté à ton profil.</p></div><div class="loader" id="loader"><div class="spinner"></div><b>Gemo réfléchit à ton projet…</b><p>On prépare une recommandation adaptée.</p></div><div id="output" class="hidden"></div><div id="outputSchema" class="hidden"></div><div id="outputRoutine" class="hidden"></div></div></div></section>
 
 <section class="card project-tools reveal" id="projectTools">
  <div class="head"><div><h2>Ton espace projet</h2><p style="margin:6px 0 0;color:var(--muted);font-size:11px">Transforme ta recommandation en prochaines actions.</p></div><span class="step">03 / ACTION</span></div>
@@ -246,9 +280,116 @@ async function streamRender(raw,container){
     for(const part of text.split(/(\s+)/)){
       if(!part)continue;
       el.append(document.createTextNode(part));
-      if(!/^\s+$/.test(part))await pause(17);
+      if(!/^\s+$/.test(part))await pause(10);
     }
   }
+}
+function readTaggedBlock(raw,tag){
+ const match=String(raw).match(new RegExp('\\['+tag+'\\]([\\s\\S]*?)\\[\\/'+tag+'\\]','i'));
+ return match?match[1].trim():'';
+}
+function stripTaggedBlocks(raw){
+ return String(raw).replace(/\[(?:SCHEMA|ROUTINE)\][\s\S]*?\[\/(?:SCHEMA|ROUTINE)\]/gi,'').replace(/\n{3,}/g,'\n\n').trim();
+}
+function parseRoutineBlock(block){
+ return String(block||'').split(/\r?\n/).map(line=>line.trim()).filter(line=>/^\d+\|/.test(line)).map(line=>{
+  const parts=line.split('|').map(x=>x.trim());
+  if(parts.length<5)return null;
+  return {day:Number(parts[0]),objective:parts[1],action:parts[2],tool:parts[3],duration:parts[4]};
+ }).filter(x=>x&&x.day>=1&&x.day<=14&&x.objective&&x.action&&x.tool&&x.duration);
+}
+function renderSchemaBlock(block){
+ const host=$('outputSchema');host.replaceChildren();
+ const parts=String(block||'').split(/\s*(?:→|->|➜)\s*/).map(x=>x.trim()).filter(Boolean);
+ if(parts.length<2){host.classList.add('hidden');return;}
+ const card=document.createElement('section');card.className='structured-card';
+ const title=document.createElement('h3');title.className='structured-title';title.textContent='▦ Schéma de ton application';card.append(title);
+ const sub=document.createElement('p');sub.className='structured-subtitle';sub.textContent='Le parcours principal, de l’utilisateur jusqu’au résultat.';card.append(sub);
+ const track=document.createElement('div');track.className='schema-track';
+ parts.slice(0,7).forEach((part,index)=>{
+  if(index){const arrow=document.createElement('span');arrow.className='schema-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';track.append(arrow);}
+  const node=document.createElement('div');node.className='schema-node';
+  const step=document.createElement('small');step.textContent='ÉTAPE '+String(index+1).padStart(2,'0');
+  const colon=part.indexOf(':');const label=colon>0?part.slice(0,colon).trim():'Étape '+(index+1);const detail=colon>0?part.slice(colon+1).trim():part;
+  const heading=document.createElement('b');heading.textContent=label;
+  const description=document.createElement('span');description.textContent=detail;
+  node.append(step,heading,description);track.append(node);
+ });
+ card.append(track);host.append(card);host.classList.remove('hidden');
+}
+let latestRoutine=[];
+async function loadRoutineReminderSettings(){
+ const note=$('routineNote'),enable=$('routineEnable'),disable=$('routineDisable'),time=$('routineTime');
+ if(!note||!enable||!disable||!time)return;
+ if(!user){enable.textContent='Activer les rappels';disable.classList.add('hidden');note.textContent='Connecte-toi pour recevoir ta routine par e-mail.';return;}
+ const {data,error}=await sb.from('routine_reminders').select('enabled,send_time').eq('user_id',user.id).maybeSingle();
+ if(error){note.textContent='Impossible de charger les préférences e-mail.';return;}
+ if(data?.send_time)time.value=String(data.send_time).slice(0,5);
+ const {data:sessionData}=await sb.auth.getSession();
+ let mailConfigured=false;
+ if(sessionData.session?.access_token){
+  const status=await sb.functions.invoke('send-routine-reminders',{body:{action:'status'},headers:{Authorization:'Bearer '+sessionData.session.access_token}});
+  mailConfigured=!status.error&&status.data?.mailConfigured===true;
+ }
+ const active=Boolean(data?.enabled);enable.textContent=active?'Mettre à jour l’horaire':'Activer les rappels';disable.classList.toggle('hidden',!active);
+ note.textContent=!mailConfigured?'Préférences enregistrées, mais les e-mails attendent la configuration Resend dans Supabase.':active?'Rappel quotidien activé pour '+(user.email||'ton compte')+'.':'Un e-mail par jour avec la mission et l’outil conseillé.';
+}
+async function saveRoutineReminder(){
+ const note=$('routineNote'),button=$('routineEnable');if(!note||!button)return;
+ if(!user){open();$('notice').textContent='Connecte-toi pour activer les rappels par e-mail.';return;}
+ if(!latestRoutine.length){note.textContent='Génère une routine avant d’activer les rappels.';return;}
+ if(!user.email){note.textContent='Aucune adresse e-mail n’est associée à ce compte.';return;}
+ const oldLabel=button.textContent;button.disabled=true;button.textContent='Enregistrement…';
+ try{
+  const {data:existing}=await sb.from('routine_reminders').select('enabled,started_on,last_sent_on').eq('user_id',user.id).maybeSingle();
+  const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Africa/Kinshasa';
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const sendTime=$('routineTime').value||'08:00';
+  const payload={user_id:user.id,project_title:($('idea').value.trim()||'Mon projet').slice(0,120),routine:latestRoutine,timezone,send_time:sendTime+':00',started_on:existing?.enabled&&existing.started_on?existing.started_on:today,last_sent_on:existing?.enabled?existing.last_sent_on:null,enabled:true,updated_at:new Date().toISOString()};
+  const {error}=await sb.from('routine_reminders').upsert(payload,{onConflict:'user_id'});
+  if(error)throw error;
+  note.textContent='Rappel activé : '+user.email+' recevra une tâche chaque jour à '+sendTime+'.';
+  await loadRoutineReminderSettings();
+ }catch(error){note.textContent=error?.message||'Impossible d’enregistrer le rappel. Réessaie.';}
+ finally{button.disabled=false;if(button.textContent==='Enregistrement…')button.textContent=oldLabel;}
+}
+async function disableRoutineReminder(){
+ const note=$('routineNote'),button=$('routineDisable');if(!user)return;button.disabled=true;
+ const {error}=await sb.from('routine_reminders').update({enabled:false,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+ button.disabled=false;
+ if(error){note.textContent=error.message||'Impossible de désactiver le rappel.';return;}
+ note.textContent='Les rappels quotidiens sont désactivés.';await loadRoutineReminderSettings();
+}
+function renderRoutineBlock(rows){
+ const host=$('outputRoutine');host.replaceChildren();
+ if(!rows.length){host.classList.add('hidden');return;}
+ latestRoutine=rows;
+ const card=document.createElement('section');card.className='structured-card';
+ const title=document.createElement('h3');title.className='structured-title';title.textContent='◷ Ta routine de développement sur 7 jours';card.append(title);
+ const sub=document.createElement('p');sub.className='structured-subtitle';sub.textContent='Une mission par jour, avec un outil adapté à ton niveau et à ton budget.';card.append(sub);
+ const scroll=document.createElement('div');scroll.className='routine-scroll';
+ const table=document.createElement('table');table.className='routine-table';
+ const thead=document.createElement('thead'),headRow=document.createElement('tr');
+ ['Jour','Objectif','À faire','Outil conseillé','Temps'].forEach(label=>{const th=document.createElement('th');th.textContent=label;headRow.append(th);});
+ thead.append(headRow);table.append(thead);
+ const tbody=document.createElement('tbody');
+ rows.forEach(row=>{const tr=document.createElement('tr');const values=[['J'+row.day,'day'],[row.objective,''],[row.action,''],[row.tool,'tool'],[row.duration,'']];
+  values.forEach(([value,kind])=>{const td=document.createElement('td');if(kind==='tool'){const chip=document.createElement('span');chip.className='routine-tool';chip.textContent=value;td.append(chip);}else td.textContent=value;tr.append(td);});tbody.append(tr);
+ });
+ table.append(tbody);scroll.append(table);card.append(scroll);
+ const panel=document.createElement('div');panel.className='reminder-panel';
+ const copy=document.createElement('div');copy.className='reminder-copy';
+ const b=document.createElement('b');b.textContent='Recevoir un rappel par e-mail';const p=document.createElement('p');p.textContent='Gemo t’enverra la mission du jour et l’outil recommandé, une fois par jour.';copy.append(b,p);
+ const controls=document.createElement('div');controls.className='reminder-controls';
+ const timeLabel=document.createElement('label');timeLabel.textContent='Heure du rappel';
+ const time=document.createElement('input');time.type='time';time.id='routineTime';time.value='08:00';timeLabel.append(time);
+ const actions=document.createElement('div');actions.className='reminder-actions';
+ const enable=document.createElement('button');enable.type='button';enable.className='btn';enable.id='routineEnable';enable.textContent='Activer les rappels';enable.onclick=saveRoutineReminder;
+ const disable=document.createElement('button');disable.type='button';disable.className='btn alt hidden';disable.id='routineDisable';disable.textContent='Désactiver';disable.onclick=disableRoutineReminder;
+ actions.append(enable,disable);controls.append(timeLabel,actions);
+ const note=document.createElement('p');note.className='reminder-note';note.id='routineNote';note.textContent=user?'Chargement des préférences…':'Connecte-toi pour recevoir ta routine par e-mail.';
+ panel.append(copy,controls,note);card.append(panel);host.append(card);host.classList.remove('hidden');
+ loadRoutineReminderSettings();
 }
 function open(){ $('modal').classList.remove('hidden');$('authnote').textContent='';}
 function applyTheme(value){const mode=value==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):value;document.documentElement.dataset.theme=mode;localStorage.setItem('gemo-theme',value);}
@@ -266,11 +407,35 @@ $('profileClose').onclick=()=>$('profileModal').classList.add('hidden');$('saveP
 $('auth').onclick=()=>{if(user)openProfile();else open();};$('close').onclick=()=>$('modal').classList.add('hidden');
 async function auth(mode){const email=$('email').value.trim(),password=$('password').value;const button=$(mode==='signup'?'signup':'login'),original=mode==='signup'?'Créer un compte':'Connexion';if(!email||password.length<6){$('authnote').textContent='Entre un e-mail et un mot de passe de 6 caractères minimum.';button.textContent='Vérifier les champs';return;}button.disabled=true;button.classList.add('is-loading');button.textContent=mode==='signup'?'Création du compte…':'Connexion…';$('authnote').textContent='';try{const r=mode==='signup'?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(mode==='signup'&&!r.data.session){button.textContent='E-mail envoyé ✓';button.classList.remove('is-loading');$('authnote').textContent='Compte créé. Vérifie ton e-mail pour confirmer ton adresse.';button.disabled=false;return;}user=r.data.user;button.textContent=mode==='signup'?'Compte créé ✓':'Connecté ✓';await profile();$('modal').classList.add('hidden');}catch(e){button.textContent='Réessayer';button.classList.remove('is-loading');button.disabled=false;$('authnote').textContent=e.message||'Une erreur est survenue. Réessaie.';return;}button.classList.remove('is-loading');button.disabled=false;setTimeout(()=>{button.textContent=original;},1800);}
 $('login').onclick=()=>auth('login');$('signup').onclick=()=>auth('signup');$('google').onclick=async()=>{const button=$('google');button.disabled=true;$('authnote').textContent='Redirection vers Google…';const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){$('authnote').textContent=error.message;button.disabled=false;}};sb.auth.onAuthStateChange((_e,s)=>{user=s?.user??null;update();if(user)setTimeout(profile,0);});
-$('generate').onclick=async()=>{const idea=$('idea').value.trim();if(idea.length<10){$('notice').textContent='Décris ton idée en quelques mots.';return;}if(!user){$('notice').textContent='Connecte-toi pour utiliser tes crédits.';open();return;}if(credits<1){$('notice').textContent='Tu n’as plus de crédits disponibles.';return;}const btn=$('generate');const estimated=estimateCreditCost(idea+' '+$('goal').value, pick.level);$('notice').textContent='Cette demande utilisera environ '+estimated+' crédit'+(estimated>1?'s':'')+'. Génération en cours…';btn.disabled=true;$('empty').classList.add('hidden');$('output').classList.add('hidden');$('loader').style.display='block';$('notice').textContent='Génération en cours…';try{const{data:s}=await sb.auth.getSession();const request=sb.functions.invoke('recommend-app',{body:{experience:pick.level,budget:pick.budget,time:pick.time,interest:[idea,...(localStorage.getItem('gemo-share-goal')==='false'?[]:[$('goal').value.trim()])].filter(Boolean).join(' — ')},headers:{Authorization:'Bearer '+s.session.access_token}});let timeoutId;const timeout=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('La génération prend trop de temps. Vérifie la fonction recommend-app et la clé Gemini dans Supabase, puis réessaie.')),70000);});let response;try{response=await Promise.race([request,timeout]);}finally{clearTimeout(timeoutId);}const{data,error}=response;if(error){let detail=error.message||'Erreur de connexion à Gemo.';try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const payload=await ctx.json();detail=payload.error||payload.message||detail;}}catch{}throw new Error(detail);}if(data?.error)throw new Error(data.error);const result=data.recommendation??data.result??data.text??'Aucun résultat reçu.';latestRecommendation=typeof result==='string'?result:JSON.stringify(result,null,2);$('output').classList.remove('hidden');await streamRender(typeof result==='string'?result:JSON.stringify(result,null,2),$('output'));credits=data.credits??Math.max(0,credits-1);update();$('notice').textContent='Recommandation prête.';}catch(e){$('empty').classList.remove('hidden');$('notice').textContent=e.message||'Erreur. Réessaie.';}finally{$('loader').style.display='none';btn.disabled=false;}};
+$('generate').onclick=async()=>{
+ const idea=$('idea').value.trim();
+ if(idea.length<10){$('notice').textContent='Décris ton idée en quelques mots.';return;}
+ if(!user){$('notice').textContent='Connecte-toi pour utiliser tes crédits.';open();return;}
+ if(credits<1){$('notice').textContent='Tu n’as plus de crédits disponibles.';return;}
+ const btn=$('generate'),estimated=estimateCreditCost(idea+' '+$('goal').value,pick.level);
+ $('notice').textContent='Génération en cours…';btn.disabled=true;$('empty').classList.add('hidden');$('output').classList.add('hidden');$('outputSchema').classList.add('hidden');$('outputRoutine').classList.add('hidden');$('loader').style.display='block';
+ try{
+  const {data:s}=await sb.auth.getSession();
+  const request=sb.functions.invoke('recommend-app',{body:{experience:pick.level,budget:pick.budget,time:pick.time,interest:[idea,...(localStorage.getItem('gemo-share-goal')==='false'?[]:[$('goal').value.trim()])].filter(Boolean).join(' — ')},headers:{Authorization:'Bearer '+s.session.access_token}});
+  let timeoutId;const timeout=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('La génération prend trop de temps. Réessaie dans un instant.')),70000);});
+  let response;try{response=await Promise.race([request,timeout]);}finally{clearTimeout(timeoutId);}
+  const {data,error}=response;
+  if(error){let detail=error.message||'Erreur de connexion à Gemo.';try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const payload=await ctx.json();detail=payload.error||payload.message||detail;}}catch{}throw new Error(detail);}
+  if(data?.error)throw new Error(data.error);
+  const raw=String(data.recommendation??data.result??data.text??'Aucun résultat reçu.');
+  const schema=readTaggedBlock(raw,'SCHEMA'),routine=parseRoutineBlock(readTaggedBlock(raw,'ROUTINE'));
+  latestRecommendation=stripTaggedBlocks(raw);latestRoutine=routine;
+  $('output').classList.remove('hidden');
+  await streamRender(latestRecommendation,$('output'));
+  renderSchemaBlock(schema);renderRoutineBlock(routine);
+  credits=data.credits??Math.max(0,credits-estimated);update();$('notice').textContent='Recommandation et routine prêtes.';
+ }catch(e){$('empty').classList.remove('hidden');$('notice').textContent=e.message||'Erreur. Réessaie.';}
+ finally{$('loader').style.display='none';btn.disabled=false;}
+};
 
 
 let latestRecommendation='';
-function currentProject(){return {idea:$('idea').value.trim(),goal:$('goal').value.trim(),level:pick.level,budget:pick.budget,time:pick.time,recommendation:latestRecommendation,updatedAt:new Date().toISOString()};}
+function currentProject(){return {idea:$('idea').value.trim(),goal:$('goal').value.trim(),level:pick.level,budget:pick.budget,time:pick.time,recommendation:latestRecommendation,routine:latestRoutine,updatedAt:new Date().toISOString()};}
 function showToolMessage(html){$('toolOutput').innerHTML=html;}
 function scoreCurrentIdea(){
  const p=currentProject();if(!p.recommendation){showToolMessage('<b>Génère d’abord une recommandation.</b><p>Gemo pourra ensuite évaluer la préparation de ton idée.</p>');return;}
