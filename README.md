@@ -66,3 +66,26 @@ The function:
 - Returns a clear error without debiting credits when Gemini is unavailable or the configured key/quota is rejected.
 
 The Gemini model ID is configured in the Edge Function source. Check the current Google AI model documentation before changing it.
+
+
+## Gemo Intelligence v3 — schéma et routine quotidienne
+
+The recommendation function is tracked in `supabase/functions/recommend-app/index.ts` and is deployed as version 12.
+
+- The generated response uses a larger, dedicated DM Sans reading style in the result panel.
+- The product flow is extracted into a separate visual schema card.
+- The selected idea receives a seven-day routine with a daily objective, action, recommended tool, and estimated duration.
+- The frontend displays the routine as a scrollable table and lets the signed-in user enable or disable one daily reminder.
+- The user's timezone is detected from their browser and their existing Supabase Auth email is used as the destination.
+- The `send-routine-reminders` Edge Function sends the current day's task through the Resend REST API. It is deployed with JWT verification disabled, but it validates a random private token stored in Supabase Vault before doing any work.
+- Supabase Cron checks for due reminders every five minutes. Each routine sends at most one reminder per local calendar day and automatically stops after its final day.
+- The `routine_reminders` table has Row Level Security policies that restrict every record to its owner.
+
+### Enable Resend delivery
+
+In Supabase Dashboard → Database → Vault, add these two secrets (do not put them in GitHub or the frontend):
+
+1. Name: `resend_api_key` — Value: your Resend API key.
+2. Name: `resend_from_email` — Value: a sender address on a domain verified in Resend, for example `Gemo <rappels@your-verified-domain.example>`.
+
+The migration creates the separate `gemo_cron_secret` automatically. Do not share or replace it. Until the two Resend secrets exist, the scheduled function safely skips email delivery. A verified sender domain is required for production sending.
