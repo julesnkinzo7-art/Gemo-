@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "content-type, x-gemo-cron-secret",
+  "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type, x-gemo-cron-secret",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
@@ -91,6 +91,21 @@ Deno.serve(async (req) => {
     if (configError || !config?.gemo_cron_secret) {
       console.error("Gemo mail configuration could not be loaded:", configError?.message ?? "cron secret missing");
       return json({ error: "Configuration des rappels incomplète." }, 503);
+    }
+
+    const authorization = req.headers.get("Authorization");
+    if (authorization) {
+      const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+      if (!anonKey) return json({ error: "Configuration publique Supabase manquante." }, 500);
+      const userClient = createClient(supabaseUrl, anonKey, {
+        global: { headers: { Authorization: authorization } },
+      });
+      const { data: { user }, error: userError } = await userClient.auth.getUser();
+      if (userError || !user) return json({ error: "Session invalide." }, 401);
+      return json({
+        ok: true,
+        mailConfigured: Boolean(config.resend_api_key && config.resend_from_email),
+      });
     }
 
     const suppliedSecret = req.headers.get("x-gemo-cron-secret") ?? "";
