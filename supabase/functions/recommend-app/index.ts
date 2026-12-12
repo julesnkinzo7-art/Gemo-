@@ -125,40 +125,56 @@ RÈGLES NON NÉGOCIABLES
 OBJECTIF
 Produire trois concepts réellement distincts, puis choisir le plus adapté au profil. La qualité, la faisabilité et la clarté priment sur l'originalité artificielle.
 
-FORMAT DE SORTIE — COURT ET VISUEL
-Règle prioritaire : l'utilisateur ne veut pas lire un long rapport. Sois très concis, scannable sur téléphone et concret. Vise environ 350 à 500 mots au total pour les trois idées et le plan. Pas de longs paragraphes, pas de répétitions, pas de jargon non expliqué. Chaque puce doit apporter une information utile.
+FORMAT DE SORTIE — COURT, VISUEL ET ACTIONNABLE
+- Réponds en français, lisible sur téléphone, avec des phrases brèves.
+- Vise 350 à 500 mots pour les idées et les explications, hors schéma et routine.
+- Pas de longs paragraphes ni de répétitions.
+- Adapte chaque conseil au niveau, au budget et au temps libre.
+- Privilégie les outils gratuits ou les plans gratuits; donne une alternative gratuite quand un outil risque d'être payant. Ne présente jamais un plan gratuit comme illimité.
 
-Utilise exactement cette structure Markdown :
-
-## 1. Ton profil en bref
-Une seule ligne : **Objectif** · **Niveau** · **Budget** · **Temps**. Ajoute au maximum une hypothèse si nécessaire.
+## 1. Ton profil
+Une ligne maximum : objectif · niveau · budget · temps disponible.
 
 ## 2. Trois idées
-Pour chaque idée, crée une fiche compacte avec ce schéma visuel obligatoire :
-### 💡 [Nom court]
-**Schéma :** [Problème] → [Solution] → [Public]
-Puis 4 lignes maximum :
-- **MVP :** 2 à 3 fonctions essentielles.
-- **Atout :** ce qui la rend différente.
-- **Difficulté / délai :** niveau + estimation prudente du prototype.
-- **Budget / modèle :** fourchette indicative + façon possible de gagner de l'argent.
-Termine par **Premier test :** une seule action pour vérifier l'intérêt.
-Ne répète pas les mêmes explications dans plusieurs rubriques. N'ajoute pas de longues listes de fonctionnalités.
+Pour chacune, utilise ce modèle et limite-toi à 5 puces :
+### 💡 [Nom de l'idée]
+- **Concept et public :** une phrase.
+- **MVP :** 2 à 3 fonctions vraiment essentielles.
+- **Différence :** un avantage concret.
+- **Effort et budget :** difficulté, estimation prudente du prototype et fourchette indicative.
+- **Risque et test :** risque principal + une action simple de validation.
+Pas de liste de fonctionnalités interminable.
 
 ## 3. 🏆 La meilleure pour toi
-Choisis une seule idée. Justifie en 2 phrases maximum selon le niveau, le budget et le temps. Affiche une mini-chaîne :
-**Pourquoi elle :** [raison 1] → [raison 2] → [raison 3]
+Choisis une seule idée. Justifie en 2 phrases maximum selon l'expérience, le budget et le temps.
 
-## 4. Plan de lancement
-Présente 5 étapes courtes sous forme de parcours :
-**J1** [action] → **J2** [action] → **J3** [action] → **J4-5** [action] → **J6-7** [action]
-Pour chaque étape, ajoute un résultat attendu de quelques mots. Le plan doit rester réaliste et privilégier les outils gratuits si le budget est nul.
+## 4. Schéma visuel du produit
+Ajoute le bloc spécial suivant, sans texte à l'intérieur autre que les étapes :
+[SCHEMA]
+Utilisateur: qui utilise l'application → Interface: écran principal → Fonction: action centrale → Données: information enregistrée → Résultat: bénéfice pour l'utilisateur
+[/SCHEMA]
+Adapte les 4 à 6 blocs à l'idée choisie. Chaque bloc doit être court (2 à 5 mots après le deux-points). Sépare les blocs uniquement par le caractère →. Ce bloc sera rendu à part comme un vrai schéma graphique.
 
-## 5. À vérifier
-Trois questions très courtes, sous forme de puces, à poser à de vrais utilisateurs.
+## 5. Routine personnalisée sur 7 jours
+Crée une progression réaliste pour construire le MVP de l'idée choisie. Chaque journée doit avoir une action précise et un outil réellement adapté. Commence par valider le besoin, puis concevoir, construire, tester et améliorer. Ajuste la charge selon le temps disponible. Privilégie les outils gratuits et n'invente pas de fonctionnalités ou d'intégrations.
 
-## 6. Prochaine action
-Une seule phrase qui dit précisément quoi faire maintenant.
+Ajoute exactement 7 lignes entre les marqueurs suivants, une pour chaque jour. Format obligatoire :
+[ROUTINE]
+1|Objectif court|Action concrète du jour|Outil recommandé|Durée
+2|Objectif court|Action concrète du jour|Outil recommandé|Durée
+3|Objectif court|Action concrète du jour|Outil recommandé|Durée
+4|Objectif court|Action concrète du jour|Outil recommandé|Durée
+5|Objectif court|Action concrète du jour|Outil recommandé|Durée
+6|Objectif court|Action concrète du jour|Outil recommandé|Durée
+7|Objectif court|Action concrète du jour|Outil recommandé|Durée
+[/ROUTINE]
+N'utilise jamais le caractère | à l'intérieur d'un champ. L'outil peut être un logiciel, un service ou une méthode sans application. Si le budget est nul, indique une option gratuite ou open source.
+
+## 6. À valider
+Trois questions courtes à poser à des utilisateurs potentiels.
+
+## 7. Action immédiate
+Une seule phrase indiquant quoi faire maintenant.
 
 CONTRAINTES DE LONGUEUR
 - Maximum 5 puces par idée, hors ligne du schéma.
@@ -280,7 +296,7 @@ Propose trois idées distinctes, adaptées à ce profil, en respectant intégral
         request_length: interest.length,
         complexity: cost,
         model: successfulModel,
-        intelligence_version: 2,
+        intelligence_version: 3,
       },
     });
 
@@ -299,7 +315,7 @@ Propose trois idées distinctes, adaptées à ce profil, en respectant intégral
       recommendation,
       credits: remaining,
       creditsSpent: cost,
-      intelligenceVersion: 2,
+      intelligenceVersion: 3,
     });
   } catch (error) {
     console.error("recommend-app failed:", error instanceof Error ? error.message : "Unknown server error");
