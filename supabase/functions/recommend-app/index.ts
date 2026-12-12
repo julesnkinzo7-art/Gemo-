@@ -177,6 +177,7 @@ Propose trois idées distinctes, adaptées à ce profil, en respectant intégral
     let recommendation = "";
     let lastGeminiError = "Le service IA est temporairement indisponible.";
     let successfulModel = "";
+    let fatalGeminiStatus: number | null = null;
 
     for (const model of models) {
       let modelSucceeded = false;
@@ -229,25 +230,33 @@ Propose trois idées distinctes, adaptées à ce profil, en respectant intégral
 
         // Invalid credentials, quota limits and invalid requests are not fixed
         // by changing models. Retry/fallback only for temporary/model errors.
-        if ([400, 401, 403, 429].includes(response.status)) break;
+        if ([400, 401, 403, 429].includes(response.status)) {
+          fatalGeminiStatus = response.status;
+          break;
+        }
         if (![404, 500, 502, 503, 504].includes(response.status)) break;
         if (response.status !== 503 && response.status !== 500 && response.status !== 502 && response.status !== 504) break;
         if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 1100));
       }
 
       if (modelSucceeded) break;
-      if (/HTTP (400|401|403|429)/.test(lastGeminiError)) break;
+      if (fatalGeminiStatus !== null) break;
     }
 
     if (!recommendation) {
       console.error("All Gemini models failed:", lastGeminiError);
-      const quotaOrKeyError = /HTTP (400|401|403|429)/.test(lastGeminiError);
+      const quotaOrKeyError = fatalGeminiStatus !== null;
+      const errorMessage = fatalGeminiStatus === 429
+        ? "La limite d'utilisation Gemini est atteinte. Réessaie plus tard ou vérifie les quotas de ton projet Google AI. Aucun crédit Gemo n'a été débité."
+        : fatalGeminiStatus === 401 || fatalGeminiStatus === 403
+          ? "La clé Gemini ou ses autorisations ne permettent pas cette génération. Vérifie les secrets du projet Supabase. Aucun crédit Gemo n'a été débité."
+          : fatalGeminiStatus === 400
+            ? "Gemini a rejeté le format de la demande. Aucun crédit Gemo n'a été débité."
+            : "Le service IA est temporairement indisponible. Aucun crédit Gemo n'a été débité. Réessaie dans quelques instants.";
       return json({
-        error: quotaOrKeyError
-          ? "Gemini refuse actuellement la demande (clé, autorisation ou quota). Vérifie la clé et les limites de ton projet Google AI, puis réessaie. Aucun crédit Gemo n'a été débité."
-          : "Le service IA est temporairement indisponible. Aucun crédit Gemo n'a été débité. Réessaie dans quelques instants.",
+        error: errorMessage,
         retryable: !quotaOrKeyError,
-      }, quotaOrKeyError ? 503 : 503);
+      }, fatalGeminiStatus === 400 ? 502 : 503);
     }
 
     console.log("Gemo Intelligence generation succeeded with:", successfulModel);
