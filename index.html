@@ -390,6 +390,7 @@ function updateAccountUI(){
  $("avatar").textContent=display.slice(0,1).toUpperCase();
  $("settingsAvatar").textContent=display.slice(0,1).toUpperCase();
  $("planLabel").textContent=plan==="paid"?"Premium actif · "+credits+" crédits":"Gratuit · "+credits+" crédits";
+ if(typeof syncPremiumAccess==="function")syncPremiumAccess();
 }
 async function refreshProfile(){
  if(!user){credits=10;plan="free";updateAccountUI();return;}
@@ -669,27 +670,74 @@ $("saveProfileBtn").onclick=async()=>{
 $("logoutBtn").onclick=async()=>{await supabase.auth.signOut();user=null;credits=10;plan="free";updateAccountUI();toast("Déconnexion réussie.");setView("discover");};
 function syncPremiumAccess(){
  const paid=plan==="paid";
- $("premiumState").textContent=paid?"ACCÈS PREMIUM ACTIF":"ACCÈS NON ACTIVÉ";
- $("premiumNote").textContent=paid?"Ton compte dispose de l'accès Premium. Chaque outil consomme 3 crédits par génération.":"Les outils sont réellement disponibles côté serveur pour les comptes Premium. Le paiement automatique n'est pas encore connecté à Gemo : l'accès doit être activé sur le compte par un administrateur.";
- document.querySelectorAll(".premium-card").forEach(card=>{card.classList.toggle("locked",!paid);const btn=card.querySelector("button");btn.disabled=!paid;btn.textContent=paid?btn.dataset.defaultLabel||btn.textContent:"🔒 Réservé à Premium";if(paid&&!btn.dataset.defaultLabel)btn.dataset.defaultLabel=btn.textContent;});
+ const enoughCredits=credits>=3;
+ $("premiumState").textContent=!paid?"ACCÈS NON ACTIVÉ":enoughCredits?"ACCÈS PREMIUM ACTIF":"PREMIUM · SOLDE ÉPUISÉ";
+ $("premiumNote").textContent=!paid
+  ?"Les outils Premium nécessitent un statut activé sur ton compte. Le paiement automatique n'est pas encore connecté à Gemo."
+  :!enoughCredits
+   ?"Ton accès Premium est actif, mais ton solde est de "+credits+" crédit(s). Chaque document coûte 3 crédits. Les générations sont temporairement bloquées. Tu peux gagner 5 crédits grâce à un parrainage confirmé depuis le bouton Crédits en haut."
+   :"Ton compte dispose de l'accès Premium. Chaque outil consomme 3 crédits par génération.";
+ document.querySelectorAll(".premium-card").forEach(card=>{
+  const btn=card.querySelector("button");
+  if(!btn.dataset.defaultLabel)btn.dataset.defaultLabel=btn.textContent;
+  const enabled=paid&&enoughCredits;
+  card.classList.toggle("locked",!enabled);
+  btn.disabled=!enabled;
+  btn.textContent=!paid?"🔒 Réservé à Premiasync function getPremiumErrorMessage(error){
+ let message=error?.message||"La génération Premium a échoué.";
+ const response=error?.context;
+ if(response&&typeof response.clone==="function"){
+  try{
+   const payload=await response.clone().json();
+   if(typeof payload?.error==="string"&&payload.error.trim())message=payload.error;
+   if(Number.isFinite(Number(payload?.credits)))credits=Number(payload.credits);
+   updateAccountUI();
+  }catch{
+   if(response.status===402)message="Solde de crédits insuffisant : chaque outil Premium coûte 3 crédits.";
+   else if(response.status===403)message="Ton compte n'a pas l'accès Premium requis pour cet outil.";
+   else if(response.status===401)message="Ta session a expiré. Reconnecte-toi puis réessaie.";
+  }
+ }
+ if(/Edge Function returned a non-2xx status code/i.test(message)){
+  if(response?.status===402)message="Solde de crédits insuffisant : chaque outil Premium coûte 3 crédits.";
+  else if(response?.status===403)message="Ton compte n'a pas l'accès Premium requis pour cet outil.";
+  else if(response?.status===401)message="Ta session a expiré. Reconnecte-toi puis réessaie.";
+  else message="Le service Premium n'a pas pu terminer cette demande. Aucun crédit n'est débité si la génération n'a pas réussi.";
+ }
+ return message;
 }
-const premiumTitles={prd:"Cahier des charges produit",validation:"Plan de validation utilisateur",architecture:"Architecture technique",launch:"Plan de lancement sur 30 jours"};
-document.querySelectorAll(".premium-run").forEach(btn=>{
- btn.dataset.defaultLabel=btn.textContent;
- btn.onclick=()=>runPremium(btn.dataset.action,btn);
-});
 async function runPremium(action,button){
  if(!user){openModal("authModal");return;}
  if(plan!=="paid"){toast("Un accès Premium est nécessaire pour cet outil.");return;}
+ if(credits<3){
+  $("premiumOutput").style.display="block";
+  $("premiumOutputTitle").textContent=premiumTitles[action]||"Résultat Premium";
+  $("premiumOutputText").textContent="Tu as actuellement "+credits+" crédit(s). Cet outil en demande 3. Recharge ton solde avec les crédits disponibles ou un parrainage confirmé avant de réessayer.";
+  syncPremiumAccess();
+  return;
+ }
  const idea=$("idea").value.trim();if(idea.length<10){toast("Décris d'abord ton idée dans l'onglet Créer.");setView("discover");return;}
  const old=button.textContent;button.disabled=true;button.textContent="Gemo prépare le document…";
  $("premiumOutput").style.display="block";$("premiumOutputTitle").textContent=premiumTitles[action]||"Résultat Premium";$("premiumOutputText").textContent="Analyse en cours…";
  try{
   const {data:session}=await supabase.auth.getSession();
+  if(!session?.session?.access_token)throw new Error("Ta session a expiré. Reconnecte-toi puis réessaie.");
   const {data,error}=await supabase.functions.invoke("premium-workbench",{body:{action,idea,goal:$("goal").value.trim(),experience:pick.level,budget:pick.budget,time_available:pick.time},headers:{Authorization:"Bearer "+session.session.access_token}});
-  if(error)throw new Error(data?.error||error.message||"Génération Premium impossible.");
+  if(error)throw new Error(await getPremiumErrorMessage(error));
   if(data?.error)throw new Error(data.error);
   $("premiumOutputText").textContent=data.result||"Aucun résultat reçu.";
+  if(Number.isFinite(Number(data.credits))){credits=Number(data.credits);updateAccountUI();}
+  toast("Document Premium généré · "+(data.creditsSpent||3)+" crédits utilisés.");
+ }catch(error){
+  $("premiumOutputText").textContent=error.message||"Une erreur est survenue.";
+  await refreshProfile();
+ }finally{
+  syncPremiumAccess();
+  button.disabled=plan!=="paid"||credits<3;
+  button.textContent=plan!=="paid"?"🔒 Réservé à Premium":credits<3?"3 crédits requis · solde insuffisant":old;
+ }
+}
+xt").textContent=data.result||"Aucun résultat reçu.";
   if(Number.isFinite(Number(data.credits))){credits=Number(data.credits);updateAccountUI();}
   toast("Document Premium généré · "+(data.creditsSpent||3)+" crédits utilisés.");
  }catch(error){$("premiumOutputText").textContent=error.message||"Une erreur est survenue.";}
