@@ -290,10 +290,10 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 <section class="view" id="premiumView">
  <div class="premium-banner"><div><div class="eyebrow"><span class="eyebrow-dot"></span>POUR ALLER PLUS LOIN</div><h2>Gemo Premium Intelligence</h2><p>Des analyses plus profondes pour transformer ton idée en spécification exploitable : besoins utilisateurs, architecture, stratégie de validation et plan de lancement.</p></div><span class="premium-state" id="premiumState">ACCÈS NON ACTIVÉ</span></div>
  <div class="premium-grid">
-  <article class="premium-card" data-tool="prd"><div class="premium-icon">▤</div><h3>Cahier des charges</h3><p>Un document produit clair : utilisateurs, problème, MVP, parcours, fonctionnalités et critères de réussite.</p><small>Document produit complet · 4 crédits</small><button class="secondary-btn wide premium-run" data-action="prd" type="button">Générer le cahier des charges →</button></article>
-  <article class="premium-card" data-tool="validation"><div class="premium-icon">◎</div><h3>Plan de validation</h3><p>Hypothèses à tester, questions d'entretien et expériences simples pour confronter ton idée à la réalité.</p><small>Validation utilisateur · 4 crédits</small><button class="secondary-btn wide premium-run" data-action="validation" type="button">Préparer la validation →</button></article>
-  <article class="premium-card" data-tool="architecture"><div class="premium-icon">⌘</div><h3>Architecture technique</h3><p>Stack adaptée à ton niveau et ton budget, composants, données, flux et ordre de construction.</p><small>Blueprint technique · 4 crédits</small><button class="secondary-btn wide premium-run" data-action="architecture" type="button">Construire l'architecture →</button></article>
-  <article class="premium-card" data-tool="launch"><div class="premium-icon">↗</div><h3>Plan de lancement 30 jours</h3><p>Un calendrier progressif pour préparer le prototype, tester, améliorer et présenter ton produit.</p><small>Plan d'exécution · 4 crédits</small><button class="secondary-btn wide premium-run" data-action="launch" type="button">Créer mon plan →</button></article>
+  <article class="premium-card" data-tool="prd"><div class="premium-icon">▤</div><h3>Cahier des charges</h3><p>Un document produit clair : utilisateurs, problème, MVP, parcours, fonctionnalités et critères de réussite.</p><small>Document produit complet · 3 crédits</small><button class="secondary-btn wide premium-run" data-action="prd" type="button">Générer le cahier des charges →</button></article>
+  <article class="premium-card" data-tool="validation"><div class="premium-icon">◎</div><h3>Plan de validation</h3><p>Hypothèses à tester, questions d'entretien et expériences simples pour confronter ton idée à la réalité.</p><small>Validation utilisateur · 3 crédits</small><button class="secondary-btn wide premium-run" data-action="validation" type="button">Préparer la validation →</button></article>
+  <article class="premium-card" data-tool="architecture"><div class="premium-icon">⌘</div><h3>Architecture technique</h3><p>Stack adaptée à ton niveau et ton budget, composants, données, flux et ordre de construction.</p><small>Blueprint technique · 3 crédits</small><button class="secondary-btn wide premium-run" data-action="architecture" type="button">Construire l'architecture →</button></article>
+  <article class="premium-card" data-tool="launch"><div class="premium-icon">↗</div><h3>Plan de lancement 30 jours</h3><p>Un calendrier progressif pour préparer le prototype, tester, améliorer et présenter ton produit.</p><small>Plan d'exécution · 3 crédits</small><button class="secondary-btn wide premium-run" data-action="launch" type="button">Créer mon plan →</button></article>
  </div>
  <div class="access-note" id="premiumNote">Les outils ci-dessus sont de vraies générations IA protégées côté serveur. Leur accès nécessite un statut Premium confirmé dans le compte. Le paiement automatique n'est pas encore connecté à Gemo.</div>
  <section class="premium-output" id="premiumOutput"><h3 id="premiumOutputTitle">Résultat Premium</h3><pre id="premiumOutputText"></pre></section>
@@ -670,7 +670,7 @@ $("logoutBtn").onclick=async()=>{await supabase.auth.signOut();user=null;credits
 function syncPremiumAccess(){
  const paid=plan==="paid";
  $("premiumState").textContent=paid?"ACCÈS PREMIUM ACTIF":"ACCÈS NON ACTIVÉ";
- $("premiumNote").textContent=paid?"Ton compte dispose de l'accès Premium. Chaque outil consomme 4 crédits par génération.":"Les outils sont réellement disponibles côté serveur pour les comptes Premium. Le paiement automatique n'est pas encore connecté à Gemo : l'accès doit être activé sur le compte par un administrateur.";
+ $("premiumNote").textContent=paid?"Ton compte dispose de l'accès Premium. Chaque outil consomme 3 crédits par génération.":"Les outils sont réellement disponibles côté serveur pour les comptes Premium. Le paiement automatique n'est pas encore connecté à Gemo : l'accès doit être activé sur le compte par un administrateur.";
  document.querySelectorAll(".premium-card").forEach(card=>{card.classList.toggle("locked",!paid);const btn=card.querySelector("button");btn.disabled=!paid;btn.textContent=paid?btn.dataset.defaultLabel||btn.textContent:"🔒 Réservé à Premium";if(paid&&!btn.dataset.defaultLabel)btn.dataset.defaultLabel=btn.textContent;});
 }
 const premiumTitles={prd:"Cahier des charges produit",validation:"Plan de validation utilisateur",architecture:"Architecture technique",launch:"Plan de lancement sur 30 jours"};
@@ -691,7 +691,7 @@ async function runPremium(action,button){
   if(data?.error)throw new Error(data.error);
   $("premiumOutputText").textContent=data.result||"Aucun résultat reçu.";
   if(Number.isFinite(Number(data.credits))){credits=Number(data.credits);updateAccountUI();}
-  toast("Document Premium généré · "+(data.creditsSpent||4)+" crédits utilisés.");
+  toast("Document Premium généré · "+(data.creditsSpent||3)+" crédits utilisés.");
  }catch(error){$("premiumOutputText").textContent=error.message||"Une erreur est survenue.";}
  finally{button.disabled=plan!=="paid";button.textContent=plan==="paid"?old:"🔒 Réservé à Premium";}
 }
