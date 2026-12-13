@@ -18,6 +18,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Gemo HTML and inline JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (scripts.length === 0) throw new Error('No inline scripts found in index.html');
+          for (let i = 0; i < scripts.length; i++) {
+            const file = '/tmp/gemo-inline-' + i + '.mjs';
+            fs.writeFileSync(file, scripts[i][1]);
+            execFileSync(process.execPath, ['--check', file], { stdio: 'inherit' });
+          }
+          const ids = [...html.matchAll(/\\bid=[\"']([^\"']+)[\"']/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error('Duplicate HTML ids: ' + [...new Set(duplicates)].join(', '));
+          for (const file of ['supabase/functions/recommend-app/index.ts', 'supabase/functions/premium-workbench/index.ts']) {
+            if (!fs.existsSync(file)) throw new Error('Missing required backend file: ' + file);
+          }
+          console.log('Gemo HTML, inline JavaScript and required Edge Function files look valid.');
+          NODE
       - uses: actions/configure-pages@v5
         with:
           enablement: true
