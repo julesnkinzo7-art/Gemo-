@@ -683,7 +683,15 @@ function syncPremiumAccess(){
   const enabled=paid&&enoughCredits;
   card.classList.toggle("locked",!enabled);
   btn.disabled=!enabled;
-  btn.textContent=!paid?"🔒 Réservé à Premiasync function getPremiumErrorMessage(error){
+  btn.textContent=!paid?"🔒 Réservé à Premium":!enoughCredits?"3 crédits requis · solde insuffisant":btn.dataset.defaultLabel;
+ });
+}
+const premiumTitles={prd:"Cahier des charges produit",validation:"Plan de validation utilisateur",architecture:"Architecture technique",launch:"Plan de lancement sur 30 jours"};
+document.querySelectorAll(".premium-run").forEach(btn=>{
+ if(!btn.dataset.defaultLabel)btn.dataset.defaultLabel=btn.textContent;
+ btn.onclick=()=>runPremium(btn.dataset.action,btn);
+});
+async function getPremiumErrorMessage(error){
  let message=error?.message||"La génération Premium a échoué.";
  const response=error?.context;
  if(response&&typeof response.clone==="function"){
@@ -736,12 +744,6 @@ async function runPremium(action,button){
   button.disabled=plan!=="paid"||credits<3;
   button.textContent=plan!=="paid"?"🔒 Réservé à Premium":credits<3?"3 crédits requis · solde insuffisant":old;
  }
-}
-xt").textContent=data.result||"Aucun résultat reçu.";
-  if(Number.isFinite(Number(data.credits))){credits=Number(data.credits);updateAccountUI();}
-  toast("Document Premium généré · "+(data.creditsSpent||3)+" crédits utilisés.");
- }catch(error){$("premiumOutputText").textContent=error.message||"Une erreur est survenue.";}
- finally{button.disabled=plan!=="paid";button.textContent=plan==="paid"?old:"🔒 Réservé à Premium";}
 }
 $("newProjectBtn").onclick=()=>{$("idea").value="";$("goal").value="";activeProjectId=null;latestRecommendation="";latestRoutine=[];$("resultArea").classList.add("hidden");$("emptyState").classList.remove("hidden");setView("discover");};
 $("sideStart").onclick=()=>$("newProjectBtn").click();
