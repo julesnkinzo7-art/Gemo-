@@ -249,7 +249,7 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
  <div class="generator-grid">
   <section class="panel form-panel">
    <div class="panel-heading"><h2>Parlons de ton idée</h2><span class="panel-kicker">ÉTAPE 01 / 02</span></div>
-   <div class="field"><label for="idea">Qu'aimerais-tu créer ? <small>10 caractères minimum</small></label><textarea class="input" id="idea" maxlength="1200" placeholder="Ex. : une application qui aide les petits commerces à gérer leurs commandes et leurs clients…"></textarea></div>
+   <div class="field"><label for="idea">Qu'aimerais-tu créer ? <small>10 caractères minimum</small></label><textarea class="input" id="idea" maxlength="500" placeholder="Ex. : une application qui aide les petits commerces à gérer leurs commandes et leurs clients…"></textarea></div>
    <div class="field"><label>Ton expérience</label><div class="choice-row" data-group="level"><button class="choice active" data-value="Débutant" type="button">Débutant</button><button class="choice" data-value="Intermédiaire" type="button">Intermédiaire</button><button class="choice" data-value="Avancé" type="button">Avancé</button></div></div>
    <div class="field"><label>Ton budget</label><div class="choice-row" data-group="budget"><button class="choice active" data-value="0 $" type="button">0 $</button><button class="choice" data-value="Moins de 50 $" type="button">-50 $</button><button class="choice" data-value="50 à 200 $" type="button">50–200 $</button><button class="choice" data-value="Plus de 200 $" type="button">200 $+</button></div></div>
    <div class="field"><label>Ton temps disponible</label><div class="choice-row" data-group="time"><button class="choice active" data-value="1 à 3 heures" type="button">1–3 h / semaine</button><button class="choice" data-value="4 à 8 heures" type="button">4–8 h</button><button class="choice" data-value="9 à 15 heures" type="button">9–15 h</button><button class="choice" data-value="Plus de 15 heures" type="button">15 h+</button></div></div>
@@ -611,7 +611,7 @@ $("saveBtn").onclick=saveProject;
 async function saveProject(){
  if(!user){openModal("authModal");return;}
  const p=getCurrentProject();if(!p.idea||!p.recommendation){toast("Génère une recommandation avant de sauvegarder.");return;}
- const payload={user_id:user.id,title:p.idea.slice(0,100),idea:p.idea,goal:p.goal,experience:p.level,budget:p.budget,time_available:p.time,recommendation:p.recommendation,updated_at:new Date().toISOString()};
+ const payload={user_id:user.id,title:p.idea.slice(0,100),idea:p.idea.slice(0,500),goal:p.goal.slice(0,250),experience:p.level,budget:p.budget,time_available:p.time,recommendation:p.recommendation,updated_at:new Date().toISOString()};
  let response;
  if(activeProjectId)response=await supabase.from("user_projects").update(payload).eq("id",activeProjectId).eq("user_id",user.id).select("id").single();
  else response=await supabase.from("user_projects").insert(payload).select("id").single();
