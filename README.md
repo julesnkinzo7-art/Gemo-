@@ -89,3 +89,36 @@ In Supabase Dashboard → Database → Vault, add these two secrets (do not put 
 2. Name: `resend_from_email` — Value: a sender address on a domain verified in Resend, for example `Gemo <rappels@your-verified-domain.example>`.
 
 The migration creates the separate `gemo_cron_secret` automatically. Do not share or replace it. Until the two Resend secrets exist, the scheduled function safely skips email delivery. A verified sender domain is required for production sending.
+
+
+## Gemo Studio — refonte produit
+
+La nouvelle interface Gemo Studio est servie depuis \`app/index.html\`. La racine redirige vers cette interface. L'ancienne interface est conservée dans \`legacy.html\`.
+
+### Fonctions de l'espace Studio
+
+- Découverte d'idées avec les trois paramètres historiques : expérience, budget et temps disponible.
+- Trois concepts, recommandation principale, schéma visuel et routine de développement sur sept jours.
+- Enregistrement, ouverture et suppression des projets liés au compte Supabase.
+- Évaluation indicative de la préparation d'une idée et mini feuille de route.
+- Export imprimable en PDF.
+- Historique des crédits et parrainage.
+- Authentification e-mail et Google, thème clair/sombre/système, préférence de confidentialité.
+- Rappels quotidiens par e-mail via la fonction existante \`send-routine-reminders\` et Resend.
+
+### Outils Gemo Premium
+
+La fonction Edge \`premium-workbench\` fournit quatre livrables IA :
+
+1. Cahier des charges produit.
+2. Plan de validation utilisateur.
+3. Architecture technique.
+4. Plan de lancement sur 30 jours.
+
+Chaque génération Premium coûte 3 crédits. La fonction valide la session Supabase, lit \`profiles.plan\` avec la clé serveur, refuse les comptes dont le plan n'est pas \`paid\`, puis débite les crédits via la RPC atomique \`consume_gemo_credits\` uniquement après une réponse Gemini exploitable. La fonction est déployée avec la vérification JWT activée.
+
+**Paiement :** aucune passerelle de paiement ni aucun renouvellement automatique ne sont encore reliés à Gemo. L'affichage d'un outil Premium ne donne pas accès à la fonction : le statut doit déjà être activé de manière sécurisée dans le profil côté serveur. Ne pas activer manuellement des abonnements pour des utilisateurs sans processus d'autorisation approprié.
+
+### Déploiement
+
+Le dépôt utilise toujours GitHub Pages. La racine \`index.html\` redirige vers \`app/\`; le workflow existant publie le dépôt. Après fusion de la branche de refonte dans \`main\`, vérifier le déploiement Pages et l'URL personnalisée avant d'annoncer la nouvelle interface comme publiée.
