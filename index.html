@@ -24,8 +24,18 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 a{color:inherit}
 .topbar{height:76px;padding:0 clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);position:sticky;top:0;z-index:30}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 25px "Space Grotesk",sans-serif;letter-spacing:-1.7px}
-.brand-mark{width:34px;height:34px;display:grid;place-items:center}
-.brand-mark svg{width:100%;height:100%}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;position:relative;color:var(--accent)}
+.brand-mark:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent-soft);filter:blur(9px);opacity:.8;animation:gemoAura 3.8s ease-in-out infinite}
+.brand-mark svg{width:100%;height:100%;position:relative;z-index:1;transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:logoBreath 4s ease-in-out infinite}
+.brand:hover .brand-mark svg{transform:translateY(-2px) rotate(-6deg)}
+.gemo-symbol{display:block;width:100%;height:100%;flex:none}
+.gemo-nav-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;color:var(--accent-dark)}
+.gemo-nav-icon .gemo-symbol{width:21px;height:21px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.nav-btn:hover .gemo-nav-icon .gemo-symbol{transform:translateY(-2px) scale(1.08)}
+.mini-spark{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;color:var(--accent)}
+.mini-spark .gemo-symbol{width:23px;height:23px}
+.credit-btn .gemo-symbol{width:15px;height:15px;color:var(--accent-dark)}
+
 .brand-tag{font:700 9px "DM Sans",sans-serif;letter-spacing:1.5px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);padding:5px 7px;border-radius:6px;margin-left:3px}
 .top-actions{display:flex;align-items:center;gap:9px}
 .icon-btn,.credit-btn,.profile-btn{height:40px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;transition:.18s}
@@ -39,7 +49,7 @@ a{color:inherit}
 .side-label{color:var(--muted);font-size:9px;letter-spacing:1.7px;font-weight:800;padding:8px 12px}
 .nav-btn{border:0;background:transparent;color:var(--muted);padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;text-align:left;font-size:12px;font-weight:700;transition:.18s}
 .nav-btn .nav-icon{width:22px;text-align:center;font-size:16px}
-.nav-btn:hover{background:var(--panel-2);color:var(--text)}
+.nav-btn:hover{background:var(--panel-2);color:var(--text);transform:translateX(3px)}
 .nav-btn.active{background:var(--accent-soft);color:var(--accent-dark)}
 .sidebar-spacer{flex:1;min-height:30px}
 .side-card{border:1px solid var(--line);border-radius:17px;padding:16px;background:var(--panel);margin-top:15px}
@@ -49,12 +59,25 @@ a{color:inherit}
 .side-card button{width:100%}
 .sidebar-foot{font-size:10px;color:var(--muted);padding:18px 12px 0}
 .main{min-width:0;padding:36px clamp(18px,4vw,58px) 70px;max-width:1400px;width:100%;margin:0 auto}
-.view{display:none;animation:fadeUp .35s ease both}
-.view.active{display:block}
+.view{display:none}
+.view.active{display:block;animation:viewEnter .62s cubic-bezier(.18,.72,.22,1) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes viewEnter{from{opacity:0;transform:translateY(18px) scale(.995);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-24px) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(24px) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes logoBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.035)}}
+@keyframes gemoAura{0%,100%{opacity:.45;transform:scale(.86)}50%{opacity:.9;transform:scale(1.12)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes ringPulse{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes choicePop{0%{transform:scale(.96)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes ctaGlow{0%,100%{box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 16%,transparent)}50%{box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 34%,transparent)}}
+.motion-ready .motion-reveal{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.motion-ready .motion-reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent-dark);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
 .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:26px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:26px;animation:riseIn .68s .02s both}
 .welcome h1{font:600 clamp(30px,4vw,46px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-2px;margin:12px 0 8px;max-width:670px}
 .welcome h1 span{color:var(--accent)}
 .welcome p{color:var(--muted);font-size:13px;margin:0;max-width:560px;line-height:1.7}
@@ -62,7 +85,10 @@ a{color:inherit}
 .welcome-note small{display:block;font-size:9px;color:var(--muted);font-weight:800;letter-spacing:1px}
 .welcome-note b{display:block;font:600 18px "Space Grotesk";margin-top:3px}
 .generator-grid{display:grid;grid-template-columns:minmax(310px,.9fr) minmax(0,1.1fr);gap:17px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.panel:hover{border-color:color-mix(in srgb,var(--accent) 32%,var(--line));box-shadow:0 22px 60px rgba(29,36,31,.09);transform:translateY(-3px)}
+.form-panel{animation:slideInLeft .72s .06s both}
+.result-panel{animation:slideInRight .78s .14s both}
 .form-panel{padding:23px}
 .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
 .panel-heading h2{font:600 18px "Space Grotesk";letter-spacing:-.6px;margin:0}
@@ -77,10 +103,15 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .choice-row{display:flex;gap:7px;flex-wrap:wrap}
 .choice{border:1px solid var(--line);color:var(--muted);background:var(--panel-2);border-radius:10px;padding:9px 11px;font-size:10px;font-weight:700;transition:.17s}
 .choice:hover{border-color:var(--accent);color:var(--accent-dark)}
-.choice.active{background:var(--accent-soft);color:var(--accent-dark);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.choice.active{background:var(--accent-soft);color:var(--accent-dark);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));animation:choicePop .24s ease both}
 .primary-btn,.secondary-btn,.danger-btn{border:1px solid transparent;border-radius:12px;min-height:43px;padding:11px 15px;font-weight:800;font-size:11px;transition:transform .16s,background .16s,border-color .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.primary-btn{background:var(--accent);color:#fff}
-.primary-btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.primary-btn{background:linear-gradient(115deg,var(--accent),var(--accent-dark));color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.primary-btn:after{content:"";position:absolute;top:-120%;left:-40%;width:28%;height:340%;background:linear-gradient(90deg,transparent,#ffffff68,transparent);transform:rotate(28deg);transition:left .65s ease;pointer-events:none;z-index:-1}
+.primary-btn:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 25%,transparent)}
+.primary-btn:hover:after{left:125%}
+.primary-btn:active,.secondary-btn:active{transform:scale(.98)}
+#generateBtn:not(:disabled){animation:ctaGlow 4.2s ease-in-out infinite}
+button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px}
 .secondary-btn{background:var(--panel-2);color:var(--text);border-color:var(--line)}
 .secondary-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
 .danger-btn{background:transparent;color:#c35d50;border-color:#e8b7ae}
@@ -93,12 +124,18 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .live-pill{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:800;color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);padding:6px 9px;border-radius:99px}
 .live-pill i{width:6px;height:6px;background:var(--green);border-radius:50%}
 .empty-state{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 20px}
-.empty-visual{width:76px;height:76px;border-radius:25px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:600 33px "Space Grotesk";margin-bottom:19px;transform:rotate(-5deg)}
+.empty-visual{width:82px;height:82px;border-radius:27px;background:linear-gradient(145deg,var(--accent-soft),color-mix(in srgb,var(--accent) 12%,var(--panel)));color:var(--accent);display:grid;place-items:center;position:relative;isolation:isolate;margin-bottom:22px;box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 16%,transparent);animation:logoFloat 4.4s ease-in-out infinite}
+.empty-visual:before{content:"";position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:inherit;animation:ringPulse 2.8s ease-out infinite}
+.empty-visual .gemo-symbol{width:49px;height:49px;position:relative;z-index:1;filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--accent) 24%,transparent))}
 .empty-state h3{font:600 20px "Space Grotesk";margin:0 0 8px}
 .empty-state p{color:var(--muted);font-size:11px;max-width:300px;margin:0;line-height:1.7}
 .loader{display:none;min-height:410px;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:var(--muted)}
 .spinner{width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:17px}
 @keyframes spin{to{transform:rotate(360deg)}}
+.spinner.gemo-loader{width:58px;height:58px;border:0;position:relative;display:grid;place-items:center;animation:none}
+.spinner.gemo-loader:before{content:"";position:absolute;inset:0;border:3px solid var(--line);border-top-color:var(--accent);border-right-color:var(--accent);border-radius:50%;animation:spin 1.15s linear infinite}
+.spinner.gemo-loader .gemo-symbol{width:36px;height:36px;color:var(--accent);animation:logoBreath 1.8s ease-in-out infinite}
+.loader strong{animation:logoBreath 2.2s ease-in-out infinite}
 .loader strong{color:var(--text);font:600 15px "Space Grotesk"}
 .loader p{font-size:10px}
 .result-body{font-size:12px;line-height:1.8;color:var(--text);overflow-wrap:anywhere}
@@ -136,7 +173,10 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .score-copy b{font:600 13px "Space Grotesk"}
 .score-copy p{margin:3px 0 0;color:var(--muted);font-size:9px}
 .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
-.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;transition:transform .3s,border-color .3s,box-shadow .3s;animation:riseIn .62s ease both}
+.metric:nth-child(2){animation-delay:.1s}
+.metric:nth-child(3){animation-delay:.2s}
+.metric:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:var(--shadow)}
 .metric small{display:block;color:var(--muted);font-size:9px;font-weight:700}
 .metric b{display:block;font:600 21px "Space Grotesk";margin-top:5px}
 .metric span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
@@ -144,8 +184,8 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .view-header h1{font:600 clamp(29px,4vw,42px)/1.1 "Space Grotesk";letter-spacing:-1.6px;margin:10px 0 7px}
 .view-header p{color:var(--muted);font-size:12px;margin:0;max-width:550px}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.project-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;transition:.18s}
-.project-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.project-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.project-card:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:var(--shadow)}
 .project-card h3{font:600 15px "Space Grotesk";margin:0 0 6px}
 .project-card p{font-size:10px;color:var(--muted);line-height:1.6;min-height:32px;margin:0 0 12px}
 .project-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--muted);font-size:9px}
@@ -154,13 +194,15 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .empty-box{padding:55px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);grid-column:1/-1}
 .empty-box b{display:block;color:var(--text);font:600 17px "Space Grotesk";margin-bottom:7px}
 .premium-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:23px;padding:25px 27px;color:#fff;background:linear-gradient(120deg,#232d29,#3a5145 68%,#526858);margin-bottom:20px;position:relative;overflow:hidden}
-.premium-banner:after{content:"✳";position:absolute;right:26%;top:-70px;font-size:240px;line-height:1;color:#ffffff0a;pointer-events:none}
+.premium-banner:before{content:"";position:absolute;right:calc(26% + 84px);top:-72px;width:10px;height:112px;border-radius:99px;background:#ffffff12;pointer-events:none}
+.premium-banner:after{content:"";position:absolute;right:26%;top:-70px;width:188px;height:188px;border:10px solid #ffffff0d;border-radius:50%;pointer-events:none;animation:gemoAura 5s ease-in-out infinite}
 .premium-banner h2{font:600 25px "Space Grotesk";letter-spacing:-1px;margin:8px 0}
 .premium-banner p{font-size:10px;color:#d2ded5;max-width:560px;margin:0;line-height:1.7}
 .premium-banner .eyebrow{color:#ffb096}
 .premium-state{position:relative;z-index:1;border:1px solid #ffffff48;border-radius:99px;padding:8px 11px;font-size:9px;font-weight:800;white-space:nowrap}
 .premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.premium-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:19px;position:relative;overflow:hidden}
+.premium-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:19px;position:relative;overflow:hidden;transition:transform .32s,border-color .32s,box-shadow .32s}
+.premium-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 65%,var(--line));box-shadow:var(--shadow)}
 .premium-card.locked{opacity:.78}
 .premium-icon{width:39px;height:39px;border-radius:12px;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;font-size:18px;margin-bottom:13px}
 .premium-card h3{font:600 15px "Space Grotesk";margin:0 0 6px}
@@ -171,7 +213,8 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .premium-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);font:11px/1.8 "DM Sans",sans-serif;margin:0}
 .access-note{padding:13px 15px;background:var(--accent-soft);color:var(--accent-dark);border-radius:13px;font-size:10px;line-height:1.6;margin-top:14px}
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.settings-card{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.settings-card{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.settings-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
 .settings-card h3{font:600 15px "Space Grotesk";margin:0 0 14px}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:13px 0}
 .settings-row:first-of-type{border-top:0}
@@ -206,6 +249,10 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#202a24;color:#fff;padding:11px 16px;border-radius:12px;font-size:10px;font-weight:700;z-index:100;box-shadow:0 10px 35px #0003;transition:.25s;max-width:min(92vw,520px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .brand-mark:before,.brand-mark svg,.empty-visual,.empty-visual:before,.spinner.gemo-loader:before,.spinner.gemo-loader .gemo-symbol,#generateBtn:not(:disabled){animation:none!important}
+ .motion-ready .motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
 @media(max-width:1050px){.app-shell{grid-template-columns:205px minmax(0,1fr)}.sidebar{padding-left:16px}.generator-grid{grid-template-columns:1fr}.result-panel{min-height:470px}.empty-state{min-height:370px}}
 @media(max-width:720px){.topbar{height:66px;padding:0 14px}.brand{font-size:22px}.brand-tag{display:none}.top-actions{gap:6px}.credit-btn{padding:0 9px;height:36px;font-size:10px}.profile-btn{padding:0 8px;height:36px}.profile-label{display:none}.icon-btn{height:36px;width:36px}.app-shell{display:block;min-height:calc(100vh - 66px)}.sidebar{display:none}.main{padding:24px 14px 94px}.welcome{align-items:flex-start;flex-direction:column;margin-bottom:18px}.welcome h1{font-size:34px;letter-spacing:-1.4px}.welcome-note{min-width:0;width:100%;display:flex;align-items:center;justify-content:space-between}.generator-grid{gap:12px}.form-panel,.result-panel{padding:17px;border-radius:17px}.result-panel{min-height:0}.empty-state{min-height:295px}.metrics-grid{gap:7px}.metric{padding:11px}.metric b{font-size:17px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);bottom:0;left:0;right:0;z-index:35;padding:8px 9px max(8px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(18px)}.mobile-nav .nav-btn{flex-direction:column;gap:3px;padding:6px 3px;font-size:8px;border-radius:10px}.mobile-nav .nav-icon{font-size:15px;width:auto}.project-grid,.premium-grid,.settings-grid{grid-template-columns:1fr}.view-header{align-items:flex-start;flex-direction:column}.premium-banner{align-items:flex-start;flex-direction:column;padding:20px}.premium-banner h2{font-size:22px}.action-row .secondary-btn{flex-basis:calc(50% - 8px)}.reminder-actions{width:100%;flex-wrap:wrap}.reminder-actions input{flex:1}.modal{padding:20px}.referral-actions{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -215,11 +262,11 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 <body>
 <header class="topbar">
  <a class="brand" href="./" aria-label="Gemo Studio, accueil">
-  <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="11" fill="none" stroke="#ef7555" stroke-width="3"/><path d="M20 2v23" fill="none" stroke="#ef7555" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <span class="brand-mark"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>
   <span>gemo<span style="color:var(--accent)">.</span></span><span class="brand-tag">STUDIO</span>
  </a>
  <div class="top-actions">
-  <button class="credit-btn" id="creditsBtn" type="button">✦ <span id="creditsLabel">10 crédits</span></button>
+  <button class="credit-btn" id="creditsBtn" type="button"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg> <span id="creditsLabel">10 crédits</span></button>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer le thème" title="Changer le thème">◐</button>
   <button class="profile-btn" id="profileBtn" type="button"><span class="avatar" id="avatar">G</span><span class="profile-label" id="profileLabel">Connexion</span></button>
  </div>
@@ -227,14 +274,14 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 <div class="app-shell">
 <aside class="sidebar">
  <div class="side-label">TON ESPACE</div>
- <button class="nav-btn active" data-view="discover"><span class="nav-icon">✳</span>Découvrir une idée</button>
+ <button class="nav-btn active" data-view="discover"><span class="nav-icon gemo-nav-icon"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>Découvrir une idée</button>
  <button class="nav-btn" data-view="projects"><span class="nav-icon">▤</span>Mes projets</button>
- <button class="nav-btn" data-view="premium"><span class="nav-icon">✧</span>Gemo Premium</button>
+ <button class="nav-btn" data-view="premium"><span class="nav-icon gemo-nav-icon"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>Gemo Premium</button>
  <div class="side-label" style="margin-top:17px">PERSONNEL</div>
  <button class="nav-btn" data-view="settings"><span class="nav-icon">⚙</span>Paramètres</button>
  <div class="sidebar-spacer"></div>
  <div class="side-card">
-  <span class="mini-spark">✧</span><strong>Un projet à la fois.</strong>
+  <span class="mini-spark"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span><strong>Un projet à la fois.</strong>
   <p>Transforme une idée ambitieuse en petites étapes que tu peux vraiment réaliser.</p>
   <button class="secondary-btn" id="sideStart">Créer un projet →</button>
  </div>
@@ -259,8 +306,8 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
   </section>
   <section class="panel result-panel">
    <div class="result-heading"><h2>Ton espace de conception</h2><span class="live-pill"><i></i>GEMO INTELLIGENCE</span></div>
-   <div class="empty-state" id="emptyState"><div class="empty-visual">✳</div><h3>Ta prochaine idée prend forme ici.</h3><p>Complète le brief à gauche. Tu recevras trois pistes, une recommandation adaptée, un schéma de fonctionnement et une routine de lancement sur 7 jours.</p></div>
-   <div class="loader" id="loader"><div class="spinner"></div><strong>Gemo structure ton idée…</strong><p>Analyse du profil, faisabilité et plan de départ.</p></div>
+   <div class="empty-state" id="emptyState"><div class="empty-visual"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></div><h3>Ta prochaine idée prend forme ici.</h3><p>Complète le brief à gauche. Tu recevras trois pistes, une recommandation adaptée, un schéma de fonctionnement et une routine de lancement sur 7 jours.</p></div>
+   <div class="loader" id="loader"><div class="spinner gemo-loader"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></div><strong>Gemo structure ton idée…</strong><p>Analyse du profil, faisabilité et plan de départ.</p></div>
    <div class="hidden" id="resultArea">
     <div class="result-body" id="resultText"></div>
     <div id="resultSchema"></div>
@@ -311,9 +358,9 @@ textarea.input{min-height:108px;resize:vertical;line-height:1.6}
 </main>
 </div>
 <nav class="mobile-nav" aria-label="Navigation principale">
- <button class="nav-btn active" data-view="discover"><span class="nav-icon">✳</span>Créer</button>
+ <button class="nav-btn active" data-view="discover"><span class="nav-icon gemo-nav-icon"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>Créer</button>
  <button class="nav-btn" data-view="projects"><span class="nav-icon">▤</span>Projets</button>
- <button class="nav-btn" data-view="premium"><span class="nav-icon">✧</span>Premium</button>
+ <button class="nav-btn" data-view="premium"><span class="nav-icon gemo-nav-icon"><svg class="gemo-symbol" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 3v22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>Premium</button>
  <button class="nav-btn" data-view="settings"><span class="nav-icon">⚙</span>Compte</button>
 </nav>
 
@@ -334,6 +381,21 @@ let latestRecommendation = "", latestRoutine = [];
 const pick = {level:"Débutant",budget:"0 $",time:"1 à 3 heures"};
 const views = {discover:"discoverView",projects:"projectsView",premium:"premiumView",settings:"settingsView"};
 let toastTimer = null;
+const motionObserver = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window
+ ? new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add("is-visible");motionObserver.unobserve(entry.target);}
+  }),{threshold:.12,rootMargin:"0px 0px -36px 0px"})
+ : null;
+if(motionObserver)document.documentElement.classList.add("motion-ready");
+function observeMotion(root=document){
+ if(!motionObserver)return;
+ root.querySelectorAll(".metric,.project-card,.premium-card,.settings-card,.structured-card,.reminder-panel").forEach(element=>{
+  if(element.dataset.motionObserved)return;
+  element.dataset.motionObserved="true";
+  element.classList.add("motion-reveal");
+  motionObserver.observe(element);
+ });
+}
 
 function toast(message){
  const el=$("toast");el.textContent=message;el.classList.add("show");
@@ -345,9 +407,11 @@ function setView(name){
  if(name==="projects")loadProjects();
  if(name==="premium")syncPremiumAccess();
  if(name==="settings")syncSettings();
+ observeMotion($(views[name]));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
+observeMotion(document);
 $("sideStart").onclick=()=>{setView("discover");$("idea").focus();};
 $("newProjectBtn").onclick=()=>{activeProjectId=null;$("idea").value="";$("goal").value="";latestRecommendation="";latestRoutine=[];$("resultArea").classList.add("hidden");$("emptyState").classList.remove("hidden");setView("discover");};
 $("settingsPremiumBtn").onclick=()=>setView("premium");
@@ -569,6 +633,7 @@ function displayRecommendation(raw){
  latestRecommendation=String(raw||"");const schema=readBlock(raw,"SCHEMA"),routine=parseRoutine(readBlock(raw,"ROUTINE"));
  renderText(stripBlocks(raw),$("resultText"));renderSchema(schema);renderRoutine(routine);
  $("emptyState").classList.add("hidden");$("loader").style.display="none";$("resultArea").classList.remove("hidden");$("scoreOutput").classList.add("hidden");
+ observeMotion($("resultArea"));
 }
 async function generate(){
  const idea=$("idea").value.trim(),goal=$("goal").value.trim();
@@ -640,6 +705,7 @@ async function loadProjects(){
   remove.onclick=async()=>{if(!confirm("Supprimer ce projet de ton espace ?"))return;const {error:deleteError}=await supabase.from("user_projects").delete().eq("id",row.id).eq("user_id",user.id);if(deleteError)toast("Suppression impossible.");else{toast("Projet supprimé.");loadProjects();}};
   actions.append(open,remove);card.append(title,desc,meta,actions);host.append(card);
  });
+ observeMotion(host);
 }
 function openProject(row){
  activeProjectId=row.id;$("idea").value=row.idea||"";$("goal").value=row.goal||"";
