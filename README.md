@@ -122,3 +122,19 @@ Chaque génération Premium coûte 3 crédits. La fonction valide la session Sup
 ### Déploiement
 
 Le dépôt utilise toujours GitHub Pages. La racine \`index.html\` redirige vers \`app/\`; le workflow existant publie le dépôt. Après fusion de la branche de refonte dans \`main\`, vérifier le déploiement Pages et l'URL personnalisée avant d'annoncer la nouvelle interface comme publiée.
+
+
+## Gemo Studio v4 — refonte de l'espace de travail
+
+- Le design system est séparé dans `assets/gemo-studio-v4.css`.
+- `assets/gemo-enhancements.js` ajoute une synthèse du profil, les statistiques de projets et un historique graphique des crédits (jour, semaine, mois).
+- Les contrôles serveur et les règles de débit existants sont conservés ; le moteur de recommandation active une réflexion plus approfondie et un contrôle qualité multicritère.
+- Authentification, crédits, projets et rappels existants sont conservés.
+
+### Paiements
+
+CinetPay est le fournisseur envisagé pour la RDC (Mobile Money et cartes). L'encaissement n'est pas actif dans cette version : il faut un compte marchand vérifié, un tarif et une devise validés, des secrets côté serveur et une vérification documentée du webhook et du statut fournisseur. Ne jamais activer Premium depuis un simple retour navigateur ou une notification non vérifiée. Le compte marchand doit être géré par un adulte responsable conformément aux conditions du prestataire.
+
+### Contrôle qualité
+
+Le workflow GitHub Pages vérifie également la syntaxe du module frontend v4 avant déploiement.
