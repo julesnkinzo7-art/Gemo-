@@ -30,6 +30,10 @@ jobs:
             fs.writeFileSync(file, scripts[i][1]);
             execFileSync(process.execPath, ['--check', file], { stdio: 'inherit' });
           }
+          if (!fs.existsSync('assets/gemo-studio-v4.css')) throw new Error('Missing Gemo v4 stylesheet');
+          if (!fs.existsSync('assets/gemo-enhancements.js')) throw new Error('Missing Gemo enhancements module');
+          fs.copyFileSync('assets/gemo-enhancements.js', '/tmp/gemo-enhancements.mjs');
+          execFileSync(process.execPath, ['--check', '/tmp/gemo-enhancements.mjs'], { stdio: 'inherit' });
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) throw new Error('Duplicate HTML ids: ' + [...new Set(duplicates)].join(', '));

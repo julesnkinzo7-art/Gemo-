@@ -148,6 +148,18 @@ Pas de liste de fonctionnalités interminable.
 ## 3. 🏆 La meilleure pour toi
 Choisis une seule idée. Justifie en 2 phrases maximum selon l'expérience, le budget et le temps.
 
+## 3b. Tableau de décision
+Ajoute exactement cinq lignes de critères, avec une note entière de 1 à 5 et une justification brève.
+Format obligatoire, sans en-tête ni ligne supplémentaire :
+[SCORECARD]
+Adéquation au profil|4|Correspond au niveau, au budget et au temps
+Faisabilité du MVP|4|Peut être construit progressivement
+Valeur utilisateur|4|Résout un problème concret
+Différenciation|3|Avantage à valider auprès des utilisateurs
+Facilité de validation|5|Test simple et peu coûteux
+[/SCORECARD]
+Adapte les notes et justifications à l'idée choisie. N'attribue pas automatiquement une note élevée.
+
 ## 4. Schéma visuel du produit
 Ajoute le bloc spécial suivant, sans texte à l'intérieur autre que les étapes :
 [SCHEMA]
@@ -175,6 +187,18 @@ Trois questions courtes à poser à des utilisateurs potentiels.
 
 ## 7. Action immédiate
 Une seule phrase indiquant quoi faire maintenant.
+
+MOTEUR DE DÉCISION — CONTRÔLE QUALITÉ INTERNE
+
+Avant de rédiger, effectue une analyse approfondie sans exposer ton raisonnement privé :
+1. Clarifie le problème utilisateur et le résultat concret recherché.
+2. Sépare les contraintes non négociables (budget, temps, niveau, appareils, compétences) des préférences.
+3. Compare plusieurs pistes réellement différentes selon l'adéquation au profil, la valeur utilisateur, la faisabilité du MVP, la différenciation et la facilité de validation.
+4. Cherche les faiblesses de chaque piste : dépendances coûteuses, acquisition, données difficiles à obtenir, complexité technique, risques de confidentialité et dépendance à un fournisseur.
+5. Écarte les idées disproportionnées par rapport aux ressources et corrige les contradictions.
+6. Pour la piste retenue, distingue faits, hypothèses et test le moins coûteux permettant de trancher.
+Ne révèle jamais de chaîne de pensée détaillée ou de notes privées. Fournis seulement les conclusions utiles, critères visibles et prochaines actions.
+La qualité de la décision prime sur le nombre de fonctionnalités.
 
 CONTRAINTES DE LONGUEUR
 - Maximum 5 puces par idée, hors ligne du schéma.
@@ -222,7 +246,7 @@ Propose trois idées distinctes, adaptées à ce profil, en respectant intégral
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: systemInstruction }] },
                 contents: [{ role: "user", parts: [{ text: prompt }] }],
-                generationConfig: { maxOutputTokens: 6000 },
+                generationConfig: { maxOutputTokens: 7000, temperature: 0.25, thinkingConfig: { thinkingLevel: "HIGH" } },
               }),
               signal: AbortSignal.timeout(55_000),
             },

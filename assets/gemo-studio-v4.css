@@ -1,0 +1,203 @@
+/* Gemo Studio v4 — design-system layer */
+:root {
+  --bg:#f4f6f4; --panel:#ffffff; --panel-2:#f7f9f7; --text:#15221c;
+  --muted:#68776f; --line:#e3eae5; --accent:#ed7957; --accent-dark:#ce6040;
+  --accent-soft:#fff0e9; --green:#16785c; --shadow:0 18px 55px rgba(21,45,32,.075);
+  --radius:22px;
+}
+:root[data-theme="dark"] {
+  --bg:#0c1310; --panel:#141e18; --panel-2:#1a2820; --text:#eff7f1;
+  --muted:#9cac9f; --line:#293a2f; --accent:#ff9676; --accent-dark:#ffad90;
+  --accent-soft:#38251e; --green:#75d3a9; --shadow:0 20px 55px rgba(0,0,0,.27);
+}
+body {
+  background:
+    radial-gradient(900px 500px at 85% -14%, color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%),
+    radial-gradient(700px 450px at -12% 35%, color-mix(in srgb,var(--green) 5%,transparent),transparent 70%),
+    var(--bg);
+  font-size:15px;
+}
+.topbar {
+  height:78px; padding-inline:clamp(18px,4.4vw,64px);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);
+  box-shadow:0 8px 30px rgba(20,40,29,.025);
+}
+.brand {font-size:27px;letter-spacing:-1.9px}
+.brand-tag {font-size:9px;letter-spacing:1.8px;padding:6px 8px}
+.app-shell {max-width:1720px;grid-template-columns:250px minmax(0,1fr)}
+.sidebar {padding:32px 18px 28px 28px;background:color-mix(in srgb,var(--panel) 35%,transparent)}
+.main {max-width:1500px;padding-top:42px}
+.side-label {font-size:10px;letter-spacing:1.8px}
+.nav-btn {font-size:13px;padding:13px 14px;border-radius:13px}
+.nav-btn.active {box-shadow:inset 3px 0 0 var(--accent)}
+.panel,.settings-card,.project-card,.premium-card {
+  border-radius:22px;box-shadow:var(--shadow);
+}
+.panel {border-color:color-mix(in srgb,var(--line) 90%,transparent)}
+.panel:hover {transform:translateY(-2px);box-shadow:0 24px 70px rgba(20,45,30,.09)}
+.form-panel {padding:28px}
+.result-panel {padding:26px}
+.panel-heading h2,.result-heading h2 {font-size:20px}
+.field {margin:20px 0}
+.field label {font-size:12px}
+.input {font-size:13px;padding:14px 15px;border-radius:13px}
+textarea.input {min-height:124px}
+.choice {font-size:11px;padding:10px 13px;border-radius:11px}
+.primary-btn,.secondary-btn,.danger-btn {min-height:46px;font-size:12px;border-radius:13px;padding:12px 17px}
+.primary-btn {box-shadow:0 7px 20px color-mix(in srgb,var(--accent) 17%,transparent)}
+.primary-btn:hover:not(:disabled) {transform:translateY(-2px);filter:saturate(1.08)}
+.secondary-btn {border-color:var(--line)}
+.secondary-btn:hover:not(:disabled) {border-color:var(--accent);transform:translateY(-1px)}
+.welcome {margin-bottom:30px}
+.welcome h1 {font-size:clamp(34px,4.5vw,54px);letter-spacing:-2.5px}
+.welcome p {font-size:14px}
+.welcome-note {border-radius:17px;min-width:180px;padding:15px 17px}
+.welcome-note b {font-size:21px}
+.metric {border-radius:17px;padding:17px}
+.metric small {font-size:10px}
+.metric b {font-size:23px}
+.metric span {font-size:10px}
+.view-header {margin-bottom:29px}
+.view-header h1 {font-size:clamp(32px,4vw,48px);letter-spacing:-2px}
+.view-header p {font-size:13px}
+.project-grid,.premium-grid,.settings-grid {gap:16px}
+.project-card,.premium-card,.settings-card {padding:22px;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.project-card h3,.premium-card h3,.settings-card h3 {font-size:17px}
+.project-card p,.premium-card p {font-size:12px;line-height:1.7}
+.project-meta {font-size:10px}
+.settings-row b {font-size:12px}
+.settings-row small {font-size:10px}
+.note {font-size:10px}
+.premium-banner {border-radius:25px;padding:30px 32px;box-shadow:0 20px 60px rgba(17,37,25,.12)}
+.premium-banner h2 {font-size:29px}
+.premium-banner p {font-size:12px}
+.premium-card small {font-size:10px}
+.premium-output {border-radius:20px;padding:24px}
+.premium-output pre {font-size:13px;line-height:1.85}
+.structured-card {border-radius:20px;padding:22px;margin-top:18px}
+.structured-title {font-size:18px}
+.structured-sub {font-size:12px}
+.schema-node {border-radius:15px;padding:15px}
+.schema-node b {font-size:13px}
+.schema-node span {font-size:11px}
+.table-scroll {border:1px solid var(--line);border-radius:15px}
+.routine-table {font-size:12px;min-width:650px}
+.routine-table th {font-size:10px;letter-spacing:.8px}
+.routine-table td {padding:13px}
+.routine-table tbody tr {transition:background .2s}
+.routine-table tbody tr:hover {background:var(--accent-soft)}
+.modal {border-radius:24px;padding:28px}
+.modal h2 {font-size:25px}
+.modal p {font-size:12px}
+.credit-stat {border:1px solid var(--line);border-radius:13px;padding:14px}
+.credit-stat b {font-size:22px}
+.credit-stat small {font-size:9px}
+.history-row {font-size:12px;padding:13px 3px}
+.history-row small {font-size:9px}
+.toast {font-size:12px;padding:13px 18px;border-radius:14px}
+.mobile-nav {box-shadow:0 -12px 35px rgba(12,30,19,.08)}
+@keyframes studioFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes studioSweep {0%{background-position:0 0}100%{background-position:200% 0}}
+@keyframes studioGlow {0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 10%,transparent)}}
+@keyframes studioAppear {from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.profile-overview-card {
+  grid-column:1/-1;position:relative;overflow:hidden;padding:0;
+  background:linear-gradient(125deg,#15271f 0%,#223d31 60%,#344f3e 100%);
+  color:#f4fff7;border:1px solid rgba(255,255,255,.08);
+}
+.profile-overview-card:before {
+  content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;right:5%;top:-210px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02);
+  pointer-events:none;
+}
+.profile-overview-inner {position:relative;z-index:1;padding:25px 28px}
+.profile-overview-top {display:flex;align-items:center;gap:16px}
+.profile-overview-avatar {
+  width:64px;height:64px;border-radius:21px;display:grid;place-items:center;flex:none;
+  font:700 25px "Space Grotesk",sans-serif;color:#fff;background:linear-gradient(145deg,#ef7957,#ca5639);
+  box-shadow:0 10px 25px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25)
+}
+.profile-overview-kicker {font-size:9px;letter-spacing:1.8px;font-weight:800;color:#ffb59d}
+.profile-overview-name {font:600 25px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.8px;margin:5px 0}
+.profile-overview-email {font-size:11px;color:#c6d8cc}
+.profile-overview-plan {margin-left:auto;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:8px 12px;font-size:9px;font-weight:800;letter-spacing:1px}
+.profile-overview-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:23px}
+.profile-overview-stat {padding:14px 15px;border-radius:15px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.09)}
+.profile-overview-stat small {display:block;font-size:9px;letter-spacing:1px;color:#b9d0c1;font-weight:800}
+.profile-overview-stat b {display:block;font:600 22px "Space Grotesk",sans-serif;margin-top:5px;color:#fff}
+.profile-overview-foot {font-size:10px;color:#c5d7cb;margin-top:16px}
+.billing-card {background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--accent-soft) 42%,var(--panel)));border-color:color-mix(in srgb,var(--accent) 20%,var(--line))}
+.billing-provider {display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.billing-mark {width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;color:#183d31;font:800 12px "Space Grotesk";letter-spacing:-.5px;border:1px solid #e5eee8}
+.billing-provider b {font:600 15px "Space Grotesk"}
+.billing-provider small {display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.billing-status {display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--muted)}
+.billing-status i {width:7px;height:7px;border-radius:50%;background:#d59b4b}
+.billing-note {font-size:10px;line-height:1.65;color:var(--muted);margin:12px 0}
+.gemo-usage-card {margin-top:17px;padding:17px;border:1px solid var(--line);background:var(--panel-2);border-radius:16px}
+.gemo-usage-head {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gemo-usage-head b {font:600 15px "Space Grotesk"}
+.gemo-usage-tabs {display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.gemo-usage-tabs button {border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:800;padding:7px 10px;border-radius:8px}
+.gemo-usage-tabs button[aria-pressed="true"] {background:var(--accent-soft);color:var(--accent-dark)}
+.gemo-usage-summary {display:flex;align-items:flex-end;gap:8px;margin:17px 0 10px}
+.gemo-usage-summary strong {font:600 28px "Space Grotesk";letter-spacing:-1px}
+.gemo-usage-summary span {font-size:10px;color:var(--muted);padding-bottom:4px}
+.gemo-usage-chart {height:126px;display:flex;align-items:flex-end;gap:5px;padding:6px 2px 0}
+.gemo-usage-bar {flex:1;min-width:4px;max-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.gemo-usage-bar i {display:block;width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#f5a184,#df6d4c);transition:height .35s cubic-bezier(.2,.8,.2,1)}
+.gemo-usage-bar small {font-size:8px;color:var(--muted);white-space:nowrap}
+.gemo-usage-legend {font-size:9px;color:var(--muted);margin-top:10px}
+.gemo-usage-empty {display:grid;place-items:center;height:95px;color:var(--muted);font-size:11px;text-align:center}
+.gemo-highlight-row {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.gemo-highlight {border-radius:11px;background:var(--panel);border:1px solid var(--line);padding:10px}
+.gemo-highlight small {display:block;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.7px}
+.gemo-highlight b {display:block;font:600 16px "Space Grotesk";margin-top:4px}
+.gemo-reveal {animation:studioAppear .55s cubic-bezier(.18,.72,.22,1) both}
+.gemo-pulse {animation:studioGlow 2.8s ease-in-out infinite}
+@media(max-width:900px) {
+  .app-shell {grid-template-columns:215px minmax(0,1fr)}
+  .profile-overview-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px) {
+  .topbar {height:68px;padding-inline:14px}
+  .brand {font-size:23px}
+  .app-shell {display:block}
+  .main {padding:25px 14px 100px}
+  .welcome h1 {font-size:36px}
+  .form-panel,.result-panel {padding:18px}
+  .profile-overview-inner {padding:20px}
+  .profile-overview-top {align-items:flex-start}
+  .profile-overview-avatar {width:54px;height:54px;border-radius:17px}
+  .profile-overview-name {font-size:21px}
+  .profile-overview-plan {font-size:8px;padding:7px 9px;margin-left:auto}
+  .profile-overview-stats {gap:7px;margin-top:18px}
+  .profile-overview-stat {padding:11px}
+  .profile-overview-stat b {font-size:19px}
+  .billing-provider {align-items:flex-start}
+  .gemo-usage-chart {height:110px;gap:3px}
+  .gemo-usage-bar small {font-size:7px}
+  .gemo-highlight-row {gap:5px}
+  .gemo-highlight {padding:8px}
+  .gemo-highlight small {font-size:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .gemo-reveal,.gemo-pulse,.profile-overview-card:before {animation:none!important}
+  .gemo-usage-bar i {transition:none!important}
+}
+
+/* Decision scorecard and staggered entrance motion */
+.gemo-scorecard-table {width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:520px}
+.gemo-scorecard-table th {background:var(--panel-2);color:var(--muted);font-size:9px;letter-spacing:.9px;text-transform:uppercase;text-align:left;padding:12px}
+.gemo-scorecard-table td {padding:13px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.gemo-scorecard-table td:first-child {font-weight:700;color:var(--text)}
+.gemo-score-pill {display:inline-flex;min-width:43px;justify-content:center;padding:6px 9px;border-radius:9px;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;font-size:10px}
+.project-card,.premium-card,.metric,.schema-node {animation:studioAppear .55s cubic-bezier(.18,.72,.22,1) both}
+.project-grid>.project-card:nth-child(2),.premium-grid>.premium-card:nth-child(2) {animation-delay:70ms}
+.project-grid>.project-card:nth-child(3),.premium-grid>.premium-card:nth-child(3) {animation-delay:130ms}
+.project-grid>.project-card:nth-child(4),.premium-grid>.premium-card:nth-child(4) {animation-delay:190ms}
+.result-panel .structured-card {animation:studioAppear .6s cubic-bezier(.18,.72,.22,1) both}
+.loader .spinner.gemo-loader {animation:studioFloat 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce) {
+ .project-card,.premium-card,.metric,.schema-node,.result-panel .structured-card,.loader .spinner.gemo-loader {animation:none!important}
+}

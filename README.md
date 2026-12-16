@@ -93,7 +93,7 @@ The migration creates the separate `gemo_cron_secret` automatically. Do not shar
 
 ## Gemo Studio — refonte produit
 
-La nouvelle interface Gemo Studio est servie depuis \`app/index.html\`. La racine redirige vers cette interface. L'ancienne interface est conservée dans \`legacy.html\`.
+La nouvelle interface Gemo Studio est servie depuis le fichier racine `index.html`. L'ancienne interface est conservée dans `legacy.html`.
 
 ### Fonctions de l'espace Studio
 
@@ -121,4 +121,25 @@ Chaque génération Premium coûte 3 crédits. La fonction valide la session Sup
 
 ### Déploiement
 
-Le dépôt utilise toujours GitHub Pages. La racine \`index.html\` redirige vers \`app/\`; le workflow existant publie le dépôt. Après fusion de la branche de refonte dans \`main\`, vérifier le déploiement Pages et l'URL personnalisée avant d'annoncer la nouvelle interface comme publiée.
+Le dépôt publie le fichier racine `index.html` avec GitHub Pages via le workflow GitHub Actions. Après fusion dans `main`, vérifier le déploiement Pages et l'URL personnalisée.
+
+
+## Gemo Studio v4 — refonte de l'espace de travail
+
+- Le design system est séparé dans `assets/gemo-studio-v4.css`.
+- `assets/gemo-enhancements.js` ajoute une synthèse du profil, les statistiques de projets et un historique graphique des crédits (jour, semaine, mois).
+- Les contrôles serveur et les règles de débit existants sont conservés ; le moteur de recommandation active une réflexion plus approfondie et un contrôle qualité multicritère.
+- Authentification, crédits, projets et rappels existants sont conservés.
+
+### Paiements
+
+CinetPay est le fournisseur envisagé pour la RDC (Mobile Money et cartes). L'encaissement n'est pas actif dans cette version : il faut un compte marchand vérifié, un tarif et une devise validés, des secrets côté serveur et une vérification documentée du webhook et du statut fournisseur. Ne jamais activer Premium depuis un simple retour navigateur ou une notification non vérifiée. Le compte marchand doit être géré par un adulte responsable conformément aux conditions du prestataire.
+
+### Contrôle qualité
+
+Le workflow GitHub Pages vérifie également la syntaxe du module frontend v4 avant déploiement.
+
+
+### Publication Cloudflare Workers
+
+La prévisualisation Worker utilise `wrangler.jsonc`, `worker/index.js` et un répertoire `dist/` généré par la commande de build Cloudflare. Les fichiers publics copiés dans `dist/` sont limités à l'interface et aux deux assets v4 ; les migrations Supabase et les fichiers internes du dépôt ne sont pas servis comme ressources statiques.
