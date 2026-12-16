@@ -133,7 +133,7 @@ Deno.serve(async (req: Request) => {
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: systemInstruction }] },
                 contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                generationConfig: { maxOutputTokens: 6500, temperature: 0.3, thinkingConfig: { thinkingLevel: "high" } },
+                generationConfig: { maxOutputTokens: 6500, temperature: 0.3, thinkingConfig: { thinkingLevel: "HIGH" } },
               }),
               signal: AbortSignal.timeout(55_000),
             },
