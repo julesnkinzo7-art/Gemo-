@@ -258,6 +258,7 @@ button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--a
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{.topbar,.sidebar,.mobile-nav,.form-panel,.action-row,.action-row button,.premium-banner,.reminder-panel,.toast{display:none!important}.app-shell{display:block}.main{padding:0}.view{display:none!important}#discoverView{display:block!important}.generator-grid{display:block}.result-panel{border:0;box-shadow:none;padding:0}.result-heading{border:0}.result-body{font-size:12pt}}
 </style>
+  <link rel="stylesheet" href="./assets/gemo-studio-v4.css">
 </head>
 <body>
 <header class="topbar">
@@ -816,5 +817,6 @@ $("sideStart").onclick=()=>$("newProjectBtn").click();
 $("creditsBtn").onclick=()=>{if(!user){openModal("authModal");return;}openModal("creditsModal");loadCreditHistory();};
 refreshSession();
 </script>
+  <script type="module" src="./assets/gemo-enhancements.js"></script>
 </body>
 </html>
