@@ -138,3 +138,8 @@ CinetPay est le fournisseur envisagé pour la RDC (Mobile Money et cartes). L'en
 ### Contrôle qualité
 
 Le workflow GitHub Pages vérifie également la syntaxe du module frontend v4 avant déploiement.
+
+
+### Publication Cloudflare Workers
+
+La prévisualisation Worker utilise `wrangler.jsonc`, `worker/index.js` et un répertoire `dist/` généré par la commande de build Cloudflare. Les fichiers publics copiés dans `dist/` sont limités à l'interface et aux deux assets v4 ; les migrations Supabase et les fichiers internes du dépôt ne sont pas servis comme ressources statiques.
