@@ -93,7 +93,7 @@ The migration creates the separate `gemo_cron_secret` automatically. Do not shar
 
 ## Gemo Studio — refonte produit
 
-La nouvelle interface Gemo Studio est servie depuis \`app/index.html\`. La racine redirige vers cette interface. L'ancienne interface est conservée dans \`legacy.html\`.
+La nouvelle interface Gemo Studio est servie depuis le fichier racine `index.html`. L'ancienne interface est conservée dans `legacy.html`.
 
 ### Fonctions de l'espace Studio
 
@@ -121,7 +121,7 @@ Chaque génération Premium coûte 3 crédits. La fonction valide la session Sup
 
 ### Déploiement
 
-Le dépôt utilise toujours GitHub Pages. La racine \`index.html\` redirige vers \`app/\`; le workflow existant publie le dépôt. Après fusion de la branche de refonte dans \`main\`, vérifier le déploiement Pages et l'URL personnalisée avant d'annoncer la nouvelle interface comme publiée.
+Le dépôt publie le fichier racine `index.html` avec GitHub Pages via le workflow GitHub Actions. Après fusion dans `main`, vérifier le déploiement Pages et l'URL personnalisée.
 
 
 ## Gemo Studio v4 — refonte de l'espace de travail
