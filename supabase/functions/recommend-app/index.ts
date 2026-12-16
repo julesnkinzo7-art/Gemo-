@@ -246,7 +246,7 @@ Propose trois idées distinctes, adaptées à ce profil, en respectant intégral
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: systemInstruction }] },
                 contents: [{ role: "user", parts: [{ text: prompt }] }],
-                generationConfig: { maxOutputTokens: 7000, temperature: 0.25, thinkingConfig: { thinkingLevel: "high" } },
+                generationConfig: { maxOutputTokens: 7000, temperature: 0.25, thinkingConfig: { thinkingLevel: "HIGH" } },
               }),
               signal: AbortSignal.timeout(55_000),
             },
