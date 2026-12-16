@@ -113,7 +113,14 @@ function chartData(range) {
   const n=range==="month"?30:7;
   const arr=Array.from({length:n},(_,i)=>{const d=new Date(start.getTime()+i*86400000);return {label:bucketLabel(d,range),value:0};});
   for(const tx of transactionsCache){const d=new Date(tx.created_at);if(d>=start&&d<=now&&Number(tx.amount)<0){const idx=Math.min(n-1,Math.max(0,Math.floor((d-start)/86400000)));arr[idx].value+=Math.abs(Number(tx.amount));}}
-  return range==="month"?arr.filter((_,i)=>i%3===0||i===29).map((x,i)=>({...x,label:i===arr.filter((_,j)=>j%3===0||j===29).length-1?"Aujourd'hui":x.label})):arr;
+  if(range==="month") {
+    return Array.from({length:10},(_,i)=>{
+      const startIndex=i*3, endIndex=Math.min(startIndex+3,arr.length);
+      const slice=arr.slice(startIndex,endIndex);
+      return {label:"J"+(startIndex+1)+"–"+endIndex,value:slice.reduce((sum,x)=>sum+x.value,0)};
+    });
+  }
+  return arr;
 }
 function renderUsageChart() {
   const host=$("gemoUsageChart"),summary=$("gemoUsageTotal"),period=$("gemoUsagePeriod");
