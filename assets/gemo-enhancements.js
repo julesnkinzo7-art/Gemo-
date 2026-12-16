@@ -71,9 +71,9 @@ function renderProfile(user,profile,projectCount,transactions) {
   if($("profileOverviewName")) $("profileOverviewName").textContent=display;
   if($("profileOverviewEmail")) $("profileOverviewEmail").textContent=user?.email||"Adresse e-mail non disponible";
   if($("profileOverviewAvatar")) $("profileOverviewAvatar").textContent=initials(display);
-  if($("profileOverviewPlan")) $("profileOverviewPlan").textContent=profile?.plan==="paid"?"PREMIUM":"PLAN GRATUIT";
+  if($("profileOverviewPlan")) $("profileOverviewPlan").textContent=!user?"VISITEUR":profile?.plan==="paid"?"PREMIUM":"PLAN GRATUIT";
   if($("profileProjectCount")) $("profileProjectCount").textContent=String(projectCount??0);
-  if($("profileCredits")) $("profileCredits").textContent=String(profile?.credits??0);
+  if($("profileCredits")) $("profileCredits").textContent=profile?.credits!=null?String(profile.credits):user?"0":"—";
   if($("profileCreditsUsed")) $("profileCreditsUsed").textContent=String(spent);
   const created=profile?.created_at||user?.created_at;
   if($("profileMemberSince")) $("profileMemberSince").textContent=created?new Date(created).toLocaleDateString("fr-FR",{month:"short",year:"numeric"}):"—";
