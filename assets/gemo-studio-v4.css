@@ -185,3 +185,19 @@ textarea.input {min-height:124px}
   .gemo-reveal,.gemo-pulse,.profile-overview-card:before {animation:none!important}
   .gemo-usage-bar i {transition:none!important}
 }
+
+/* Decision scorecard and staggered entrance motion */
+.gemo-scorecard-table {width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:520px}
+.gemo-scorecard-table th {background:var(--panel-2);color:var(--muted);font-size:9px;letter-spacing:.9px;text-transform:uppercase;text-align:left;padding:12px}
+.gemo-scorecard-table td {padding:13px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.gemo-scorecard-table td:first-child {font-weight:700;color:var(--text)}
+.gemo-score-pill {display:inline-flex;min-width:43px;justify-content:center;padding:6px 9px;border-radius:9px;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;font-size:10px}
+.project-card,.premium-card,.metric,.schema-node {animation:studioAppear .55s cubic-bezier(.18,.72,.22,1) both}
+.project-grid>.project-card:nth-child(2),.premium-grid>.premium-card:nth-child(2) {animation-delay:70ms}
+.project-grid>.project-card:nth-child(3),.premium-grid>.premium-card:nth-child(3) {animation-delay:130ms}
+.project-grid>.project-card:nth-child(4),.premium-grid>.premium-card:nth-child(4) {animation-delay:190ms}
+.result-panel .structured-card {animation:studioAppear .6s cubic-bezier(.18,.72,.22,1) both}
+.loader .spinner.gemo-loader {animation:studioFloat 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce) {
+ .project-card,.premium-card,.metric,.schema-node,.result-panel .structured-card,.loader .spinner.gemo-loader {animation:none!important}
+}
