@@ -145,6 +145,10 @@ Deno.serve(async (req: Request) => {
     const geography = asText(context.geography, 120);
     const evidence = asText(context.evidence, 900);
     const businessModel = asText(context.business_model, 80);
+    const profileContext = isRecord(context.profile) ? context.profile : {};
+    const experience = asText(profileContext.experience, 100);
+    const budget = asText(profileContext.budget, 100);
+    const timeAvailable = asText(profileContext.time_available, 100);
     const sources = safeList(context.sources, 5).map((x) => asText(x, 300))
       .filter((x) => /^https:\/\/\S+$/i.test(x));
 
@@ -186,6 +190,7 @@ Deno.serve(async (req: Request) => {
 
     const userPrompt =
       "Évalue cette idée comme un produit qui doit être testé avant d'être développé davantage. " +
+      "Adapte les tâches, les outils et les expériences au niveau, au budget et au temps hebdomadaire du porteur du projet. " +
       "Calcule un score prudent sur 100 à partir des dimensions suivantes : problème et intensité 20 points, public et précision 15, fréquence/urgence 15, solution et différenciation 15, faisabilité du MVP 15, modèle économique plausible 10, preuves observables 10. " +
       "Ne donne pas de points pour les éléments qui ne sont pas renseignés. " +
       "Retourne ces clés JSON exactes : verdict (GO, ITERATE ou PAUSE), summary, score (entier 0-100), confidence (low, medium ou high), " +
@@ -200,6 +205,7 @@ Deno.serve(async (req: Request) => {
       "Projet : " + idea + "\n" +
       "Contexte JSON fourni par l'utilisateur : " + JSON.stringify({
         customer, problem, solution, alternatives, geography, evidence, business_model: businessModel, sources,
+        profile: { experience, budget, time_available: timeAvailable },
       });
 
     let report: ReturnType<typeof normalizeReport> | null = null;
