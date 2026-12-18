@@ -530,5 +530,12 @@ function mount() {
   });
 }
 
+db.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user || null;
+  if (currentUser && $("gemoValidationModal")?.classList.contains("open")) {
+    setTimeout(refreshUserAndHistory, 0);
+  }
+});
+
 document.addEventListener("DOMContentLoaded", mount);
 if (document.readyState !== "loading") mount();
