@@ -32,12 +32,16 @@ jobs:
           }
           if (!fs.existsSync('assets/gemo-studio-v4.css')) throw new Error('Missing Gemo v4 stylesheet');
           if (!fs.existsSync('assets/gemo-enhancements.js')) throw new Error('Missing Gemo enhancements module');
-          fs.copyFileSync('assets/gemo-enhancements.js', '/tmp/gemo-enhancements.mjs');
-          execFileSync(process.execPath, ['--check', '/tmp/gemo-enhancements.mjs'], { stdio: 'inherit' });
+          if (!fs.existsSync('assets/gemo-validation-v5.css')) throw new Error('Missing validation stylesheet');
+          if (!fs.existsSync('assets/gemo-validation-v5.js')) throw new Error('Missing validation module');
+          for (const [source, target] of [['assets/gemo-enhancements.js','/tmp/gemo-enhancements.mjs'], ['assets/gemo-validation-v5.js','/tmp/gemo-validation-v5.mjs']]) {
+            fs.copyFileSync(source, target);
+            execFileSync(process.execPath, ['--check', target], { stdio: 'inherit' });
+          }
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) throw new Error('Duplicate HTML ids: ' + [...new Set(duplicates)].join(', '));
-          for (const file of ['supabase/functions/recommend-app/index.ts', 'supabase/functions/premium-workbench/index.ts']) {
+          for (const file of ['supabase/functions/recommend-app/index.ts', 'supabase/functions/premium-workbench/index.ts', 'supabase/functions/idea-validation/index.ts']) {
             if (!fs.existsSync(file)) throw new Error('Missing required Edge Function file: ' + file);
           }
           console.log('Gemo HTML, JavaScript and required Edge Function files are valid.');
