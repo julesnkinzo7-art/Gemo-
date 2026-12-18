@@ -143,3 +143,28 @@ Le workflow GitHub Pages vérifie également la syntaxe du module frontend v4 av
 ### Publication Cloudflare Workers
 
 La prévisualisation Worker utilise `wrangler.jsonc`, `worker/index.js` et un répertoire `dist/` généré par la commande de build Cloudflare. Les fichiers publics copiés dans `dist/` sont limités à l'interface et aux deux assets v4 ; les migrations Supabase et les fichiers internes du dépôt ne sont pas servis comme ressources statiques.
+
+
+## Gemo Validation Studio v5
+
+Le bouton **Validation approfondie** dans la zone de résultat ouvre un laboratoire dédié :
+
+- Canvas de validation : public cible, problème, solution, alternatives, zone et preuves recueillies.
+- Rapport Gemini structuré : score prudent, niveau de confiance, dimensions, risques, expériences, questions d'entretien, périmètre MVP et plan de 7 jours.
+- Matrice d'alternatives : l'IA n'invente pas de concurrents ni de données ; elle distingue les informations fournies des hypothèses à vérifier.
+- Mini-simulateur de scénario : chiffre d'affaires théorique, marge après coûts variables, solde après coûts fixes et seuil de couverture, calculés uniquement à partir des hypothèses saisies.
+- Historique privé des rapports dans `public.validation_reports`, protégé par RLS avec accès limité à son propriétaire.
+- Le score local reste gratuit ; le rapport IA consomme 2 crédits. Les crédits sont débités côté serveur uniquement après une réponse structurée exploitable.
+
+### Déploiement de la validation
+
+- Edge Function : `idea-validation` (JWT requis).
+- Migration : `20261218030000_gemo_validation_reports.sql`.
+- Fichiers d'interface : `assets/gemo-validation-v5.js` et `assets/gemo-validation-v5.css`.
+
+### E-mails de confirmation aux couleurs de Gemo
+
+Le modèle HTML est fourni dans `supabase/templates/confirmation.html`. Le guide `docs/email-setup.md` décrit comment connecter Supabase Auth à Resend avec un nom d'expéditeur **Gemo**.
+
+La configuration SMTP est volontairement absente du code : l'adresse d'expédition doit appartenir à un domaine contrôlé et vérifié dans Resend. La clé API SMTP doit être saisie directement dans Supabase, jamais dans GitHub ou le JavaScript public. Le nom d'expéditeur peut être Gemo, mais il ne remplace pas la vérification du domaine.
+
