@@ -230,7 +230,7 @@ button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--a
 .modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .modal h2{font:600 22px "Space Grotesk";margin:0}
 .modal p{font-size:11px;color:var(--muted);margin:5px 0 16px}
-.google-btn{width:100%;height:43px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-weight:800;font-size:11px;margin:7px 0 12px}
+.social-auth-stack{display:grid;gap:8px;margin:7px 0 12px}.google-btn{width:100%;height:43px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-weight:800;font-size:11px;margin:0;transition:transform .18s,border-color .18s,background .18s}.google-btn:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}.google-btn:disabled{opacity:.52;cursor:not-allowed}.provider-footnote{font-size:9px;color:var(--muted);line-height:1.55;margin:-3px 0 13px;text-align:center}
 .auth-divider{text-align:center;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:1.2px;margin:15px 0}
 .modal-actions{display:flex;gap:8px;margin-top:12px}
 .modal-actions>*{flex:1}
@@ -368,7 +368,13 @@ button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--a
 </nav>
 
 <div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
- <div class="modal"><div class="modal-header"><h2 id="authTitle">Bienvenue sur Gemo</h2><button class="icon-btn" type="button" data-close="authModal" aria-label="Fermer">✕</button></div><p>Connecte-toi pour sauvegarder tes projets et utiliser tes crédits.</p><button class="google-btn" id="googleBtn" type="button">Continuer avec Google</button><div class="auth-divider">OU AVEC TON E-MAIL</div><div class="field"><label for="email">Adresse e-mail</label><input class="input" id="email" type="email" autocomplete="email" placeholder="toi@exemple.com"></div><div class="field"><label for="password">Mot de passe</label><input class="input" id="password" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></div><div class="modal-actions"><button class="primary-btn" id="loginBtn" type="button">Connexion</button><button class="secondary-btn" id="signupBtn" type="button">Créer un compte</button></div><div class="note" id="authNote" aria-live="polite"></div></div>
+ <div class="modal"><div class="modal-header"><h2 id="authTitle">Bienvenue sur Gemo</h2><button class="icon-btn" type="button" data-close="authModal" aria-label="Fermer">✕</button></div><p>Connecte-toi pour sauvegarder tes projets et utiliser tes crédits.</p><div class="social-auth-stack">
+  <button class="google-btn" id="googleBtn" type="button">Continuer avec Google</button>
+  <button class="google-btn" id="githubBtn" type="button">Continuer avec GitHub</button>
+  <button class="google-btn chatgpt-btn" id="chatgptBtn" type="button" disabled aria-disabled="true" title="La connexion ChatGPT est réservée aux applications partenaires actuellement.">Continuer avec ChatGPT · bientôt</button>
+ </div>
+ <div class="provider-footnote">La connexion ChatGPT n’est pas encore ouverte à toutes les applications.</div>
+ <div class="auth-divider">OU AVEC TON E-MAIL</div><div class="field"><label for="email">Adresse e-mail</label><input class="input" id="email" type="email" autocomplete="email" placeholder="toi@exemple.com"></div><div class="field"><label for="password">Mot de passe</label><input class="input" id="password" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></div><div class="modal-actions"><button class="primary-btn" id="loginBtn" type="button">Connexion</button><button class="secondary-btn" id="signupBtn" type="button">Créer un compte</button></div><div class="note" id="authNote" aria-live="polite"></div></div>
 </div>
 <div class="modal-bg" id="creditsModal" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
  <div class="modal"><div class="modal-header"><h2 id="creditsTitle">Mes crédits</h2><button class="icon-btn" type="button" data-close="creditsModal" aria-label="Fermer">✕</button></div><p>Un historique clair de tes générations et de tes récompenses.</p><div class="credit-stats"><div class="credit-stat"><b id="creditBalance">10</b><small>Solde</small></div><div class="credit-stat"><b id="creditUsed">0</b><small>Utilisés</small></div><div class="credit-stat"><b id="creditEarned">0</b><small>Gagnés</small></div></div><div class="history-list" id="creditHistory"></div><div class="referral-box"><b>Invite un ami · gagne 5 crédits</b><p>Quand une nouvelle personne crée et confirme son compte avec ton lien, tu reçois 5 crédits. Une récompense par nouveau compte.</p><div class="referral-actions"><input class="input" id="referralUrl" readonly value="Ton lien personnel apparaîtra ici"><button class="primary-btn" id="copyReferral" type="button">Copier</button></div><div class="note" id="referralNote"></div></div></div>
@@ -492,11 +498,23 @@ async function authenticate(mode){
 }
 $("loginBtn").onclick=()=>authenticate("login");
 $("signupBtn").onclick=()=>authenticate("signup");
-$("googleBtn").onclick=async()=>{
- $("googleBtn").disabled=true;$("authNote").textContent="Redirection vers Google…";
- const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
- if(error){$("authNote").textContent=error.message;$("googleBtn").disabled=false;}
-};
+async function startSocialLogin(provider,button,label){
+ const note=$("authNote"),buttons=[$("googleBtn"),$("githubBtn")];
+ buttons.forEach(item=>item.disabled=true);
+ note.textContent="Redirection vers "+label+"…";
+ try{
+  const {error}=await supabase.auth.signInWithOAuth({
+   provider,
+   options:{redirectTo:location.origin+location.pathname}
+  });
+  if(error)throw error;
+ }catch(error){
+  note.textContent=error?.message||"Connexion "+label+" impossible. Réessaie.";
+  buttons.forEach(item=>item.disabled=false);
+ }
+}
+$("googleBtn").onclick=()=>startSocialLogin("google",$("googleBtn"),"Google");
+$("githubBtn").onclick=()=>startSocialLogin("github",$("githubBtn"),"GitHub");
 supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user??null;setTimeout(()=>refreshProfile(),0);});
 
 const referralParam=new URLSearchParams(location.search).get("ref");
